@@ -366,7 +366,7 @@ function LoginScreen({
         }, showP ? "🙈" : "👁")),
       /*#__PURE__*/React.createElement("div", {
         style: { fontSize: 11, color: "#94A3B8", marginTop: 6, lineHeight: 1.5 }
-      }, "Primeiro acesso? Use o seu próprio registro como senha — o sistema pede uma nova em seguida.")),
+      }, "Primeiro acesso? Use a senha temporária entregue pelo administrador — o sistema pede uma nova em seguida.")),
     err && /*#__PURE__*/React.createElement("div", {
       style: { background:"#FEF2F2", border:"1px solid #FECACA", color:"#991B1B",
                padding:"9px 12px", borderRadius:8, fontSize:12, lineHeight:1.5 }
