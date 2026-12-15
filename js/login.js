@@ -1,32 +1,13 @@
 /* ─── LOGIN ─── */
-/* Senha inicial no servidor (Supabase Auth).
- * O Supabase recusa senha curta (mínimo 8 neste projeto) e muitos registros —
- * CRM principalmente — têm só 4, 5 ou 6 dígitos. Para quem tem registro curto,
- * a conta é criada com o registro completado até 8 caracteres. A pessoa continua
- * digitando só o registro no primeiro acesso: doLogin tenta as duas formas.
- * ATENÇÃO: deve ser igual à função senhaInicialAuth da Edge Function users-admin. */
-const SENHA_INICIAL_MIN = 8;
-function senhaInicialAuth(registro) {
-  const r = String(registro || "").trim();
-  return r.length >= SENHA_INICIAL_MIN ? r : (r + "-scfm-ge").slice(0, SENHA_INICIAL_MIN);
-}
+/* Primeiro acesso: senha temporária aleatória gerada no servidor e entregue pelo administrador. */
 async function loginComRegistro(registro, senha) {
-  try {
-    return await authLogin(registro, senha);
-  } catch (ex) {
-    // Primeiro acesso de registro curto: o que foi digitado é o próprio registro.
-    const inicial = senhaInicialAuth(registro);
-    if (inicial !== registro && senha.trim() === registro) {
-      try { return await authLogin(registro, inicial); } catch (_) { /* mostra o erro original */ }
-    }
-    throw ex;
-  }
+  return authLogin(registro, senha);
 }
 
 /* ─── Troca obrigatoria de senha ───────────────────────────────────────────
- * A senha inicial e o proprio COREN/CRM, que e consultavel no site do
- * Conselho. Enquanto senha_trocada for false, o app NAO abre: e isto que
- * separa "tem senha" de "nao tem autenticacao".
+ * A senha temporaria e aleatoria, gerada no servidor e entregue pelo admin.
+ * Enquanto senha_trocada for false, o app NAO abre: a troca e obrigatoria
+ * no primeiro acesso.
  */
 function TrocaSenhaScreen({ user, onPronto, onSair }) {
   const [s1, setS1] = useState("");
@@ -40,7 +21,7 @@ function TrocaSenhaScreen({ user, onPronto, onSair }) {
     setErr("");
     if (s1.length < 8) return setErr("A senha precisa ter ao menos 8 caracteres.");
     if (s1 !== s2)     return setErr("As senhas não conferem.");
-    if (s1.trim() === registro || s1 === senhaInicialAuth(registro)) return setErr("A nova senha não pode ser igual ao seu registro.");
+    if (s1.trim() === registro) return setErr("A nova senha não pode ser igual ao seu registro.");
     setLoading(true);
     try { onPronto(await authTrocarSenha(s1, user.id)); }
     catch (ex) { setErr(ex.message); }
@@ -59,8 +40,8 @@ function TrocaSenhaScreen({ user, onPronto, onSair }) {
   },
     /*#__PURE__*/React.createElement("div", { style:{ fontSize:19, fontWeight:700, color:"#0F172A", marginBottom:6 } }, "Defina sua senha"),
     /*#__PURE__*/React.createElement("div", { style:{ fontSize:13, color:"#64748B", lineHeight:1.5, marginBottom:20 } },
-      "Olá, ", user.nome || registro, ". Você ainda está usando o seu registro como senha. ",
-      "Como ele é uma informação pública, é preciso escolher uma senha própria antes de continuar."),
+      "Olá, ", user.nome || registro, ". Você entrou com a senha temporária recebida do administrador. ",
+      "Escolha agora uma senha própria para continuar — a temporária deixa de valer."),
     campo("Nova senha", s1, setS1),
     campo("Repita a nova senha", s2, setS2),
     err && /*#__PURE__*/React.createElement("div", { style:{ fontSize:12, color:"#B91C1C", background:"#FEF2F2", border:"1px solid #FECACA", borderRadius:8, padding:"8px 10px", marginBottom:12 } }, err),
