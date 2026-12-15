@@ -70,15 +70,49 @@ function UsersPanel({
     setLoading(false);
   }
   // Aprovar deixou de ser so mudar status: sem conta no Auth a pessoa nao
-  // autentica. A Edge Function cria a conta com senha = registro e marca
+  // autentica. A Edge Function cria/atualiza a conta com senha temporária aleatória e marca
   // senha_trocada=false, para o gate de troca obrigatoria pegar no 1o acesso.
+  // Senha temporária: exibida uma única vez, em modal com botão copiar.
+  function mostrarSenhaTemporaria(senha) {
+    const fundo = document.createElement("div");
+    fundo.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px";
+    const caixa = document.createElement("div");
+    caixa.style.cssText = "background:#fff;border-radius:16px;padding:24px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)";
+    const titulo = document.createElement("h3");
+    titulo.textContent = "Senha temporária";
+    titulo.style.cssText = "margin:0 0 8px;font-size:18px;color:#0f172a";
+    const aviso = document.createElement("p");
+    aviso.textContent = "Copie e entregue ao profissional. Ela é exibida uma única vez e não reaparece; no primeiro acesso, a troca é obrigatória.";
+    aviso.style.cssText = "margin:0 0 16px;font-size:14px;color:#475569;line-height:1.5";
+    const campo = document.createElement("input");
+    campo.readOnly = true;
+    campo.value = senha;
+    campo.style.cssText = "width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;font-family:monospace;text-align:center;margin-bottom:12px";
+    const botoes = document.createElement("div");
+    botoes.style.cssText = "display:flex;gap:8px";
+    const copiar = document.createElement("button");
+    copiar.textContent = "Copiar senha";
+    copiar.style.cssText = "flex:1;padding:12px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;cursor:pointer";
+    copiar.onclick = async () => {
+      try { await navigator.clipboard.writeText(campo.value); } catch (_) { campo.select(); document.execCommand("copy"); }
+      copiar.textContent = "Copiada ✓";
+    };
+    const fechar = document.createElement("button");
+    fechar.textContent = "Fechar";
+    fechar.style.cssText = "flex:1;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font-weight:700;cursor:pointer";
+    fechar.onclick = () => { campo.value = ""; fundo.remove(); };
+    botoes.append(copiar, fechar);
+    caixa.append(titulo, aviso, campo, botoes);
+    fundo.appendChild(caixa);
+    document.body.appendChild(fundo);
+    campo.focus(); campo.select();
+  }
   async function action(act, id) {
     const mapa = { approve: "aprovar", delete: "remover", block: "bloquear" };
     try {
       const r = await adminUsuarios(mapa[act] || act, id, undefined, userId);
       load();
-      if (act === "approve" && r?.senhaInicial)
-        showT(`Aprovado. Senha inicial: ${r.senhaInicial} (o próprio registro).`);
+      if (act === "approve" && r?.senha_temporaria) mostrarSenhaTemporaria(r.senha_temporaria);
       else
         showT(act === "delete" ? "Removido." : act === "approve" ? "Aprovado." : "Bloqueado/desbloqueado.",
               act === "delete" ? "err" : "ok");
@@ -87,11 +121,11 @@ function UsersPanel({
 
   async function resetarSenha(u) {
     const reg = (u.coren || u.crm || "").trim();
-    if (!window.confirm(`Redefinir a senha de ${u.nome || reg} para o registro (${reg})?\n\nA pessoa terá que escolher uma nova senha no próximo acesso.`)) return;
+    if (!window.confirm(`Redefinir a senha de ${u.nome || reg}?\n\nUma senha temporária aleatória será gerada e exibida uma única vez para você entregar. A pessoa terá que escolher uma nova senha no próximo acesso.`)) return;
     try {
       const r = await adminUsuarios("redefinir_senha", u.id, undefined, userId);
       load();
-      showT(`Senha redefinida para: ${r.senhaInicial}`);
+      if (r?.senha_temporaria) mostrarSenhaTemporaria(r.senha_temporaria); else showT("Senha redefinida.");
     } catch (ex) { showT(ex.message, "err"); }
   }
   function startEdit(u) {
