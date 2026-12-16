@@ -36,7 +36,7 @@ function App() {
   const [showSettings, setShowSettings] = useState(false);
   const [search, setSearch] = useState("");
   const [fGrav, setFGrav] = useState("all");
-  const [view, setView] = useState("kanban");
+  const [view, setView] = useState("kanban"); const [histTab, setHistTab] = useState("alteracoes");
   const [dashMode, setDashMode] = useState("acumulado");
   const [showNewCol, setShowNewCol] = useState(false);
   const [newColName, setNewColName] = useState("");
@@ -1280,8 +1280,7 @@ function App() {
           /*#__PURE__*/React.createElement("div", { className: "livro-btn", style: { flexShrink: 0 } }, /*#__PURE__*/React.createElement("button", { onClick: () => setShowAcoes(true), title: "Tarefas de enfermagem persistentes entre turnos", style: { padding: "8px 14px", minHeight: 40, borderRadius: 6, border: "none", fontSize: 12, fontWeight: 400, background: "transparent", color: "#64748B", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5 } }, React.createElement(PolIco, {nome: "check", tamanho: 15, style: {marginRight: 6}}), "Ações")),
           isAdmin && /*#__PURE__*/React.createElement(NavBtn, { id: "usuarios", label: [React.createElement(PolIco, {key: "i", nome: "users", tamanho: 15, style: {marginRight: 6}}), "Profissionais"] }),
           isAdmin && /*#__PURE__*/React.createElement(NavBtn, { id: "historico", label: [React.createElement(PolIco, {key: "i", nome: "clock", tamanho: 15, style: {marginRight: 6}}), "Histórico"] }),
-          isAdmin && /*#__PURE__*/React.createElement(NavBtn, { id: "publicacoes", label: [React.createElement(PolIco, {key: "i", nome: "file", tamanho: 15, style: {marginRight: 6}}), "Publicações"] })
-        ),
+                  ),
         (view === "kanban" || view === "lista" || view === "usuarios") && /*#__PURE__*/React.createElement("input", {
           className: "ge-busca", "aria-label": view === "usuarios" ? "Buscar profissional" : "Buscar por nome, HD, setor ou leito, recurso ou hospital", placeholder: view === "usuarios" ? "Buscar profissional…" : "Buscar nome, HD, setor/leito, recurso ou hospital…",
           value: search,
@@ -1324,18 +1323,11 @@ function App() {
         /*#__PURE__*/React.createElement(Dashboard, { cards: (isAdmin && cardsPainel) ? cardsPainel : displayCards, showT: showT, cols: displayCols, dashMode: dashMode, setDashMode: setDashMode, isAdmin: isAdmin, lastPub: lastPub, currentUser: currentUser, userNome: (currentUser && (currentUser.nome || currentUser.email)) || "", discrepancias: discrepancias,
           onAbrirCard: (id) => { const card = cards.find(c => c.id === id); if (card) { setView("kanban"); setSelected(card); } },
           onAbrirAcoes: () => setShowAcoes(true),
-          onAbrirLivro: podeLivro ? () => setShowLivro(true) : null })
+          onAbrirLivro: podeLivro ? () => setShowLivro(true) : null, onAbrirAuditoria: isAdmin ? () => { setHistTab("auditoria"); setView("historico"); } : null })
       ),
       !loading && view === "usuarios" && isAdmin && /*#__PURE__*/React.createElement(UsersPanel, { currentUser: currentUser, userId: userId, showT: showT, cards: cards, busca: search, onBusca: setSearch }),
-      !loading && view === "historico" && isAdmin && /*#__PURE__*/React.createElement("div", { id: "view-content" },
-        /*#__PURE__*/React.createElement(HistoryPanel, null)
-      ),
-      !loading && view === "publicacoes" && isAdmin && /*#__PURE__*/React.createElement("div", { id: "view-content" },
-        /*#__PURE__*/React.createElement(PublicationsHistory, {
-          onRestoreSnapshot: async (c, cl) => { await applySnapshot(c, cl); setView("kanban"); }
-        })
-      ),
-      !loading && view === "calendario" && /*#__PURE__*/React.createElement("div", { id: "view-content" },
+      !loading && (view === "historico" || view === "publicacoes") && isAdmin && React.createElement("div", { id: "view-content" }, React.createElement("div", { style: { display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" } }, [["alteracoes", "Alterações"], ["publicacoes", "Publicações"], ["auditoria", "Auditoria"]].map(([k, l]) => React.createElement("button", { key: k, type: "button", onClick: () => { setHistTab(k); setView("historico"); }, "aria-pressed": (view === "publicacoes" ? "publicacoes" : histTab) === k, style: { padding: "8px 16px", borderRadius: 999, border: "1px solid #CBD5E1", background: (view === "publicacoes" ? "publicacoes" : histTab) === k ? "#1E3A5F" : "#fff", color: (view === "publicacoes" ? "publicacoes" : histTab) === k ? "#fff" : "#334155", fontWeight: 700, cursor: "pointer", fontSize: 13 } }, l))), histTab === "alteracoes" && view !== "publicacoes" && React.createElement(HistoryPanel, null), (view === "publicacoes" || histTab === "publicacoes") && React.createElement(PublicationsHistory, { onRestoreSnapshot: async (c, cl) => { await applySnapshot(c, cl); setView("kanban"); } }), histTab === "auditoria" && view !== "publicacoes" && React.createElement(DashAuditoria, null)),
+            !loading && view === "calendario" && /*#__PURE__*/React.createElement("div", { id: "view-content" },
         /*#__PURE__*/React.createElement(CalendarView, { cards: filtered, cols: displayCols })
       ),
       !loading && view === "timeline" && /*#__PURE__*/React.createElement("div", { id: "view-content" },
