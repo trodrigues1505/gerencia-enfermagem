@@ -704,7 +704,7 @@ function App() {
     try {
       const data = await fn("columns-write", {
         action: "create",
-        body: { id, label: name, sub: "", emoji: "📌", col_order: cols.length + 1, accent: "#94A3B8" }
+        body: { id, label: name, sub: "", emoji: "📌", col_order: cols.length + 1, accent: "#52657A" }
       }, userId);
       setCols(p => [...p, data]);
       setNewColName("");
@@ -776,7 +776,7 @@ function App() {
           return 0;
         });
         const colDiv = document.createElement("div");
-        colDiv.style.cssText = "background:#fff;border-radius:10px;border:1px solid #E2E8F0;width:240px;flex-shrink:0;overflow:visible;border-top:3px solid " + (col.accent || "#94A3B8") + ";";
+        colDiv.style.cssText = "background:#fff;border-radius:10px;border:1px solid #E2E8F0;width:240px;flex-shrink:0;overflow:visible;border-top:3px solid " + (col.accent || "#52657A") + ";";
         const hdr = document.createElement("div");
         hdr.style.cssText = "padding:10px 12px;border-bottom:1px solid #F1F5F9;";
         hdr.innerHTML = "<div style='font-weight:700;font-size:12px;color:#0F172A;'>" + (col.emoji || "") + " " + col.label + "</div>" +
@@ -786,7 +786,7 @@ function App() {
         const body = document.createElement("div");
         body.style.cssText = "padding:8px;";
         colCards.forEach(c => {
-          const gc = { emergencia:"#EF4444", urgencia:"#EAB308", andamento_cor:"#F59E0B", menor_gravidade:"#22C55E", finalizado_cor:"#A855F7", agendamento:"#94A3B8", retorno:"#EC4899" };
+          const gc = { emergencia:"#EF4444", urgencia:"#EAB308", andamento_cor:"#F59E0B", menor_gravidade:"#22C55E", finalizado_cor:"#A855F7", agendamento:"#52657A", retorno:"#EC4899" };
           const dot = gc[c.grav] || "#EAB308";
           const card = document.createElement("div");
           card.style.cssText = "background:#fff;border:1px solid #E2E8F0;border-left:3px solid " + dot + ";border-radius:8px;padding:9px 10px;margin-bottom:6px;";
@@ -976,14 +976,14 @@ function App() {
         colsData.forEach(col => {
           const colCards = cardsData.filter(c => c.col_id === col.id);
           const colDiv = document.createElement("div");
-          colDiv.style.cssText = "background:#fff;border-radius:10px;border:1px solid #E2E8F0;width:220px;flex-shrink:0;border-top:3px solid " + (col.accent || "#94A3B8") + ";";
+          colDiv.style.cssText = "background:#fff;border-radius:10px;border:1px solid #E2E8F0;width:220px;flex-shrink:0;border-top:3px solid " + (col.accent || "#52657A") + ";";
           const hdr = document.createElement("div");
           hdr.style.cssText = "padding:10px 12px;border-bottom:1px solid #F1F5F9;";
           hdr.innerHTML = "<div style='font-weight:700;font-size:11px;color:#0F172A;'>" + (col.emoji || "") + " " + col.label + "</div><span style='display:inline-block;background:#F1F5F9;padding:2px 7px;border-radius:99px;font-size:9px;font-weight:700;color:#475569;margin-top:4px;'>" + colCards.length + "</span>";
           colDiv.appendChild(hdr);
           const body = document.createElement("div");
           body.style.cssText = "padding:6px;";
-          const gc2 = { emergencia:"#EF4444", urgencia:"#EAB308", andamento_cor:"#F59E0B", menor_gravidade:"#22C55E", finalizado_cor:"#A855F7", agendamento:"#94A3B8", retorno:"#EC4899" };
+          const gc2 = { emergencia:"#EF4444", urgencia:"#EAB308", andamento_cor:"#F59E0B", menor_gravidade:"#22C55E", finalizado_cor:"#A855F7", agendamento:"#52657A", retorno:"#EC4899" };
           colCards.forEach(c => {
             const dot = gc2[c.grav] || "#EAB308";
             const card = document.createElement("div");
@@ -1091,7 +1091,7 @@ function App() {
 
   /* Selo do snapshot publicado. Limiar de dado velho: mais de 24h desde a publicação (só aviso visual, não bloqueia a leitura). Autor só aparece se vier no registro da publicação. */ const pubVelha = !!(lastPubAt && Date.now() - lastPubAt > 24 * 3600 * 1000); const seloPub = lastPub ? `Publicado em ${lastPub}` + (lastPubAutor && !/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(lastPubAutor) ? ` por ${lastPubAutor}` : "") + (pubVelha ? " · ⚠ dado publicado há mais de 24h — pode estar desatualizado" : "") : "ainda não publicado"; // ===== Renderização =====
   if (bootAuth) return /*#__PURE__*/React.createElement("div", {
-    style: { minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center", background:"#F1F5F9", color:"#94A3B8", fontSize:13 }
+    style: { minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center", background:"#F1F5F9", color:"#52657A", fontSize:13 }
   }, "Carregando…");
 
   if (!currentUser) return /*#__PURE__*/React.createElement(React.Fragment, null,
@@ -1224,7 +1224,7 @@ function App() {
             onClick: () => setShowComPanel(true),
             style: { padding: "5px 10px", border: "none", borderRadius: 7, background: "#3B82F6", color: "#fff", cursor: "pointer", fontSize: 12, fontWeight: 700, position: "relative", display: "flex", alignItems: "center", gap: 5 }
           }, "💬", /*#__PURE__*/React.createElement("span", { style: { background: "#EF4444", color: "#fff", borderRadius: 99, fontSize: 9, fontWeight: 800, padding: "1px 5px", minWidth: 16, textAlign: "center" } }, newComAlerts.length)),
-          /*#__PURE__*/React.createElement("button", { onClick: () => setShowInstall(true), title: "Instalar app", style: { padding: "6px 10px", border: "1px solid #334155", borderRadius: 7, background: "none", color: "#94A3B8", cursor: "pointer", fontSize: 12 } }, "📲"),
+          /*#__PURE__*/React.createElement("button", { onClick: () => setShowInstall(true), title: "Instalar app", style: { padding: "6px 10px", border: "1px solid #334155", borderRadius: 7, background: "none", color: "#52657A", cursor: "pointer", fontSize: 12 } }, "📲"),
           /*#__PURE__*/React.createElement("button", { onClick: () => setShowSettings(true), style: { padding: "6px 10px", border: "1px solid #334155", borderRadius: 7, background: "none", color: "#64748B", cursor: "pointer", fontSize: 12 } }, "⚙"),
           currentUser.foto ? /*#__PURE__*/React.createElement("img", { src: currentUser.foto, style: { width: 28, height: 28, borderRadius: "50%", objectFit: "cover", border: "2px solid #334155", cursor: "pointer" }, onClick: handleLogout, title: "Sair" }) :
           /*#__PURE__*/React.createElement("button", { onClick: handleLogout, style: { padding: "5px 11px", border: "1px solid #334155", borderRadius: 7, background: "none", color: "#64748B", cursor: "pointer", fontSize: 11 } }, "Sair")
@@ -1240,26 +1240,26 @@ function App() {
         onClick: () => setBannerOpen(o => !o),
         style: { padding: "5px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, cursor: "pointer" }
       },
-        /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, color: pubVelha ? "#B91C1C" : "#92400E", fontWeight: pubVelha ? 700 : 500 } }, "✎ Modo de edição — ", seloPub),
-        /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, color: "#92400E", transition: "transform .2s", display: "inline-block", transform: bannerOpen ? "rotate(180deg)" : "rotate(0deg)" } }, "▾")
+        /*#__PURE__*/React.createElement("span", { style: { fontSize: 12, color: pubVelha ? "#B91C1C" : "#92400E", fontWeight: pubVelha ? 700 : 500 } }, "✎ Modo de edição — ", seloPub),
+        /*#__PURE__*/React.createElement("span", { style: { fontSize: 12, color: "#92400E", transition: "transform .2s", display: "inline-block", transform: bannerOpen ? "rotate(180deg)" : "rotate(0deg)" } }, "▾")
       ),
       /* Conteúdo expandível */
       bannerOpen && /*#__PURE__*/React.createElement("div", { style: { padding: "0 20px 8px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" } },
       /*#__PURE__*/React.createElement("div", { style: { display: "flex", gap: 6, alignItems: "center" } },
         /*#__PURE__*/React.createElement("div", { style: { display: "flex", gap: 6 } },
-          /*#__PURE__*/React.createElement("button", { onClick: saveSnapshot, style: { padding: "3px 10px", border: "1px solid #FDE68A", borderRadius: 5, background: "none", color: "#92400E", cursor: "pointer", fontSize: 11, fontWeight: 600 } }, "💾 Salvar"),
+          /*#__PURE__*/React.createElement("button", { onClick: saveSnapshot, style: { padding: "3px 10px", border: "1px solid #FDE68A", borderRadius: 5, background: "none", color: "#92400E", cursor: "pointer", fontSize: 12, fontWeight: 600 } }, "💾 Salvar"),
           /*#__PURE__*/React.createElement("button", { onClick: () => setShowSnapPanel(true), style: { padding: "3px 10px", border: "1px solid #FDE68A", borderRadius: 5, background: "none", color: "#92400E", cursor: "pointer", fontSize: 11 } }, "📂 Carregar (", snapshots.length, ")"),
           /*#__PURE__*/React.createElement("button", { onClick: () => setShowDuplicates(true), title: "Verificar pacientes com nomes repetidos", style: { padding: "3px 10px", border: "1px solid #FDE68A", borderRadius: 5, background: "none", color: "#92400E", cursor: "pointer", fontSize: 11 } }, "🔍 Duplicatas"),
-          /*#__PURE__*/React.createElement("button", { onClick: onDelAll, title: "Excluir todos os cards do Kanban", style: { padding: "3px 10px", border: "1px solid #FCA5A5", borderRadius: 5, background: "none", color: "#B91C1C", cursor: "pointer", fontSize: 11, fontWeight: 600 } }, "🗑 Limpar todos os cards")
+          /*#__PURE__*/React.createElement("button", { onClick: onDelAll, title: "Excluir todos os cards do Kanban", style: { padding: "3px 10px", border: "1px solid #FCA5A5", borderRadius: 5, background: "none", color: "#B91C1C", cursor: "pointer", fontSize: 12, fontWeight: 600 } }, "🗑 Limpar todos os cards")
         ),
-        /*#__PURE__*/React.createElement("span", { style: { fontSize: 10, color: "#92400E" } }, "Atalhos: ", /*#__PURE__*/React.createElement("kbd", { style: { background: "#FDE68A", padding: "1px 4px", borderRadius: 3, fontFamily: "monospace" } }, "N"), " novo paciente\u00A0", /*#__PURE__*/React.createElement("kbd", { style: { background: "#FDE68A", padding: "1px 4px", borderRadius: 3, fontFamily: "monospace" } }, "P"), " publicar\u00A0", /*#__PURE__*/React.createElement("kbd", { style: { background: "#FDE68A", padding: "1px 4px", borderRadius: 3, fontFamily: "monospace" } }, "Esc"), " fechar")
+        /*#__PURE__*/React.createElement("span", { style: { fontSize: 12, color: "#92400E" } }, "Atalhos: ", /*#__PURE__*/React.createElement("kbd", { style: { background: "#FDE68A", padding: "1px 4px", borderRadius: 3, fontFamily: "monospace" } }, "N"), " novo paciente\u00A0", /*#__PURE__*/React.createElement("kbd", { style: { background: "#FDE68A", padding: "1px 4px", borderRadius: 3, fontFamily: "monospace" } }, "P"), " publicar\u00A0", /*#__PURE__*/React.createElement("kbd", { style: { background: "#FDE68A", padding: "1px 4px", borderRadius: 3, fontFamily: "monospace" } }, "Esc"), " fechar")
       )
       )
     ),
     !isAdmin && /*#__PURE__*/React.createElement("div", {
       style: { background: "#EFF6FF", borderBottom: "1px solid #BFDBFE", padding: "5px 20px", display: "flex", alignItems: "center", gap: 8 }
     },
-      /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, color: "#1E40AF", fontWeight: 500 } }, "👁 Visualização pública somente leitura — ", seloPub)
+      /*#__PURE__*/React.createElement("span", { style: { fontSize: 12, color: "#1E40AF", fontWeight: 500 } }, "👁 Visualização pública somente leitura — ", seloPub)
     ),
     showAcoes && React.createElement(AcoesEnfermagem, { currentUser: currentUser, userId: userId, onClose: () => setShowAcoes(false) }),
     showLivro && /*#__PURE__*/React.createElement(LivroSaida, { currentUser: currentUser, userId: userId, onClose: () => setShowLivro(false), onPendentesChange: n => setPendentesCount(n) }),
@@ -1298,7 +1298,7 @@ function App() {
         ),
         isAdmin && view === "kanban" && /*#__PURE__*/React.createElement("button", {
           onClick: () => setSortByPriority(p => !p),
-          style: { padding: "5px 12px", border: `1px solid ${sortByPriority ? "#3B82F6" : "#E2E8F0"}`, borderRadius: 7, background: sortByPriority ? "#EFF6FF" : "#fff", color: sortByPriority ? "#1D4ED8" : "#64748B", cursor: "pointer", fontSize: 11, fontWeight: sortByPriority ? 700 : 400, transition: "all .15s" }
+          style: { padding: "5px 12px", border: `1px solid ${sortByPriority ? "#3B82F6" : "#E2E8F0"}`, borderRadius: 7, background: sortByPriority ? "#EFF6FF" : "#fff", color: sortByPriority ? "#1D4ED8" : "#64748B", cursor: "pointer", fontSize: 12, fontWeight: sortByPriority ? 700 : 400, transition: "all .15s" }
         }, sortByPriority ? "🔢 Prioridade ✓" : "🔢 Prioridade"),
         isAdmin && view === "kanban" && (showNewCol ?
           /*#__PURE__*/React.createElement("div", { style: { display: "flex", gap: 6, alignItems: "center" } },
@@ -1318,7 +1318,7 @@ function App() {
         isAdmin && view !== "usuarios" && /*#__PURE__*/React.createElement(Btn, { onClick: () => newCard(), style: { marginLeft: "auto", fontSize: 12, padding: "6px 16px" } }, "+ Paciente")
       ),
 
-      loading && /*#__PURE__*/React.createElement("div", { style: { textAlign: "center", padding: 48, color: "#94A3B8", fontSize: 14 } }, "Carregando dados…"),
+      loading && /*#__PURE__*/React.createElement("div", { style: { textAlign: "center", padding: 48, color: "#52657A", fontSize: 14 } }, "Carregando dados…"),
 
       !loading && view === "dashboard" && /*#__PURE__*/React.createElement("div", { id: "view-content" },
         /*#__PURE__*/React.createElement(Dashboard, { cards: (isAdmin && cardsPainel) ? cardsPainel : displayCards, showT: showT, cols: displayCols, dashMode: dashMode, setDashMode: setDashMode, isAdmin: isAdmin, lastPub: lastPub, currentUser: currentUser, userNome: (currentUser && (currentUser.nome || currentUser.email)) || "", discrepancias: discrepancias,
@@ -1343,7 +1343,7 @@ function App() {
       ),
       !loading && view === "kanban" && /*#__PURE__*/React.createElement("div", { style: { isolation: "isolate" } },
         /*#__PURE__*/React.createElement("div", { style: { display: "flex", gap: 12, marginBottom: 12, flexWrap: "wrap" } },
-          Object.entries(GC).map(([k, v]) => /*#__PURE__*/React.createElement("div", { key: k, style: { display: "flex", alignItems: "center", gap: 4, fontSize: 10, color: "#64748B" } }, /*#__PURE__*/React.createElement("span", null, v.emoji), v.label))
+          Object.entries(GC).map(([k, v]) => /*#__PURE__*/React.createElement("div", { key: k, style: { display: "flex", alignItems: "center", gap: 4, fontSize: 12, color: "#64748B" } }, /*#__PURE__*/React.createElement("span", null, v.emoji), v.label))
         ),
         !isAdmin && !pubCards && /*#__PURE__*/React.createElement("div", { style: { background: "#FEF3C7", border: "1px solid #FDE68A", borderRadius: 10, padding: "14px 16px", marginBottom: 16, fontSize: 13, color: "#92400E" } }, "⚠️ Nenhuma versão publicada ainda. Aguarde a administradora publicar o Kanban."),
         /*#__PURE__*/React.createElement("div", { id: "kanban-board", style: { display: "flex", gap: 8, alignItems: "start", overflowX: "auto", paddingBottom: 8 } },
@@ -1388,7 +1388,7 @@ function App() {
                 transition: "all .2s"
               }
             },
-              /*#__PURE__*/React.createElement("div", { style: { padding: "10px 12px", borderBottom: isMin ? "none" : "1px solid #F1F5F9", borderTop: `3px solid ${col.accent || "#94A3B8"}` } },
+              /*#__PURE__*/React.createElement("div", { style: { padding: "10px 12px", borderBottom: isMin ? "none" : "1px solid #F1F5F9", borderTop: `3px solid ${col.accent || "#52657A"}` } },
                 isMin ? (
                   isMobile
                     ? React.createElement("div", {
@@ -1400,7 +1400,7 @@ function App() {
                           React.createElement("span", {style:{fontWeight:700,fontSize:13,color:"#0F172A"}}, col.label),
                           React.createElement("span", {style:{background:col.accent?col.accent+"22":"#F1F5F9",color:col.accent||"#475569",borderRadius:99,padding:"2px 9px",fontSize:11,fontWeight:700}}, colCards.length)
                         ),
-                        React.createElement("span", {style:{color:"#94A3B8",fontSize:14}}, "\u25BC")
+                        React.createElement("span", {style:{color:"#52657A",fontSize:14}}, "\u25BC")
                       )
                     : React.createElement("div", {
                         style:{writingMode:"vertical-rl",fontWeight:700,fontSize:11,color:"#64748B",padding:"4px 0",cursor:"pointer",userSelect:"none",display:"flex",alignItems:"center",gap:4},
@@ -1422,12 +1422,12 @@ function App() {
                           React.createElement("div", {style:{fontWeight:700,fontSize:12,color:"#0F172A",lineHeight:1.2,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",display:"flex",alignItems:"center",gap:4}},
                             isAdmin&&!isMobile&&React.createElement("span",{style:{color:"#CBD5E1",fontSize:11}},"\u2630"),
                             col.emoji," ",col.label),
-                          col.sub&&React.createElement("div",{style:{fontSize:9,color:"#94A3B8",marginTop:1}},col.sub)
+                          col.sub&&React.createElement("div",{style:{fontSize:9,color:"#52657A",marginTop:1}},col.sub)
                         ),
                         isMobile
                           ? React.createElement("button", {
                               onClick:function(){setMobileOpen(function(p){return p===col.id?null:col.id;});},
-                              style:{background:"none",border:"none",cursor:"pointer",color:"#94A3B8",fontSize:16,padding:"2px 6px",flexShrink:0}
+                              style:{background:"none",border:"none",cursor:"pointer",color:"#52657A",fontSize:16,padding:"2px 6px",flexShrink:0}
                             }, "\u25B2")
                           : React.createElement("div", {style:{display:"flex",gap:3,flexShrink:0,marginLeft:4}},
                               React.createElement("button", {onClick:()=>setSingleCol(p=>p===col.id?null:col.id),style:{background:"none",border:"none",cursor:"pointer",color:singleCol===col.id?"#3B82F6":"#CBD5E1",fontSize:12,padding:"2px 3px"}}, singleCol===col.id?"\u229E":"\u229F"),
@@ -1435,21 +1435,21 @@ function App() {
                               !col.fixed&&isAdmin&&React.createElement("button", {onClick:()=>removeColumn(col.id),style:{background:"none",border:"none",cursor:"pointer",color:"#CBD5E1",fontSize:12,padding:"2px 3px"}}, "\u2715")
                             )
                     ),
-                    /*#__PURE__*/React.createElement("span", { style: { marginTop: 5, display: "inline-flex", background: "#F1F5F9", padding: "2px 8px", borderRadius: 99, fontSize: 10, fontWeight: 700, color: "#475569" } }, colCards.length)
+                    /*#__PURE__*/React.createElement("span", { style: { marginTop: 5, display: "inline-flex", background: "#F1F5F9", padding: "2px 8px", borderRadius: 99, fontSize: 12, fontWeight: 700, color: "#475569" } }, colCards.length)
                   )
               ),
               !isMin && /*#__PURE__*/React.createElement(React.Fragment, null,
                 isAdmin && /*#__PURE__*/React.createElement("div", { style: { padding: "6px 8px 0" } },
                   /*#__PURE__*/React.createElement("button", {
                     onClick: () => newCard(col.id),
-                    style: { width: "100%", padding: "5px", border: "1.5px dashed #E2E8F0", borderRadius: 6, background: "none", color: "#94A3B8", cursor: "pointer", fontSize: 11, transition: "all .15s" },
+                    style: { width: "100%", padding: "5px", border: "1.5px dashed #E2E8F0", borderRadius: 6, background: "none", color: "#52657A", cursor: "pointer", fontSize: 12, transition: "all .15s" },
                     onMouseEnter: e => { e.currentTarget.style.borderColor = "#3B82F6"; e.currentTarget.style.color = "#3B82F6"; },
-                    onMouseLeave: e => { e.currentTarget.style.borderColor = "#E2E8F0"; e.currentTarget.style.color = "#94A3B8"; }
+                    onMouseLeave: e => { e.currentTarget.style.borderColor = "#E2E8F0"; e.currentTarget.style.color = "#52657A"; }
                   }, "+ Adicionar paciente")
                 ),
                 /*#__PURE__*/React.createElement("div", { style: { padding: "6px 8px 8px", minHeight: 80, maxHeight: singleCol ? "75vh" : "58vh", overflowY: "auto" } },
                   colCards.length === 0 ?
-                    /*#__PURE__*/React.createElement("div", { style: { textAlign: "center", padding: "18px 8px", color: "#CBD5E1", fontSize: 11, border: "1.5px dashed #F1F5F9", borderRadius: 8, margin: "4px 0" } }, isAdmin ? "Arraste ou adicione" : "Sem pacientes") :
+                    /*#__PURE__*/React.createElement("div", { style: { textAlign: "center", padding: "18px 8px", color: "#CBD5E1", fontSize: 12, border: "1.5px dashed #F1F5F9", borderRadius: 8, margin: "4px 0" } }, isAdmin ? "Arraste um card para cá ou adicione um novo" : "Sem pacientes") :
                     /*#__PURE__*/React.createElement(GroupedCards, { cards: colCards, onClick: setSelected, isAdmin: isAdmin, onDragStart: handleDragStart, onDragEnd: handleDragEnd })
                 )
               )
@@ -1465,7 +1465,7 @@ function App() {
                 [["pr", "#"], ["nome", "Paciente"], ["status", "Status"], ["adm", "Adm."], ["hd", "HD"], ["setor", "Setor"], ["rec", "Recurso"], ["hosp", "Hospital"], ["col_id", "Coluna"], ["grav", "Gravidade"], ["amb", "Amb."]].map(([key, h]) => /*#__PURE__*/React.createElement("th", {
                   key: key,
                   onClick: () => toggleSort(key),
-                  style: { padding: "9px 11px", textAlign: "left", fontWeight: 600, color: "#64748B", fontSize: 10, textTransform: "uppercase", letterSpacing: ".04em", borderBottom: "1px solid #E2E8F0", whiteSpace: "nowrap", cursor: "pointer", userSelect: "none" }
+                  style: { padding: "9px 11px", textAlign: "left", fontWeight: 600, color: "#64748B", fontSize: 12, textTransform: "uppercase", letterSpacing: ".04em", borderBottom: "1px solid #E2E8F0", whiteSpace: "nowrap", cursor: "pointer", userSelect: "none" }
                 }, h, sortCol?.key === key ? sortCol.dir === "asc" ? " ↑" : " ↓" : ""))
               )
             ),
@@ -1479,7 +1479,7 @@ function App() {
                   onMouseEnter: e => e.currentTarget.style.background = "#EFF6FF",
                   onMouseLeave: e => e.currentTarget.style.background = i % 2 === 0 ? "#fff" : "#FAFAFA"
                 },
-                  /*#__PURE__*/React.createElement("td", { style: { padding: "8px 11px", borderBottom: "1px solid #F1F5F9", color: "#94A3B8", fontWeight: 700, fontSize: 11 } }, card.pr || "—"),
+                  /*#__PURE__*/React.createElement("td", { style: { padding: "8px 11px", borderBottom: "1px solid #F1F5F9", color: "#52657A", fontWeight: 700, fontSize: 11 } }, card.pr || "—"),
                   /*#__PURE__*/React.createElement("td", { style: { padding: "8px 11px", borderBottom: "1px solid #F1F5F9", fontWeight: 600, color: "#0F172A", whiteSpace: "nowrap" } }, card.is_rn ? "👶 " : "", card.nome),
                   /*#__PURE__*/React.createElement("td", { style: { padding: "8px 11px", borderBottom: "1px solid #F1F5F9", whiteSpace: "nowrap" } }, /*#__PURE__*/React.createElement(StatusPill, { status: card.status })),
                   /*#__PURE__*/React.createElement("td", { style: { padding: "8px 11px", borderBottom: "1px solid #F1F5F9", color: "#64748B", whiteSpace: "nowrap" } }, card.adm),
@@ -1551,14 +1551,14 @@ function App() {
     },
       /*#__PURE__*/React.createElement("div", { style: { padding: "10px 14px", borderBottom: "1px solid #F1F5F9", display: "flex", justifyContent: "space-between", alignItems: "center", background: "#EFF6FF" } },
         /*#__PURE__*/React.createElement("div", { style: { fontWeight: 700, fontSize: 13, color: "#1E40AF" } }, "💬 Novos comentários (", newComAlerts.length, ")"),
-        /*#__PURE__*/React.createElement("button", { onClick: () => setShowComPanel(false), style: { background: "none", border: "none", cursor: "pointer", color: "#94A3B8", fontSize: 16 } }, "✕")
+        /*#__PURE__*/React.createElement("button", { onClick: () => setShowComPanel(false), style: { background: "none", border: "none", cursor: "pointer", color: "#52657A", fontSize: 16 } }, "✕")
       ),
       /*#__PURE__*/React.createElement("div", { style: { maxHeight: 340, overflowY: "auto" } },
         newComAlerts.map((alert, i) => /*#__PURE__*/React.createElement("div", { key: alert.id, style: { padding: "10px 14px", borderBottom: "1px solid #F1F5F9", display: "flex", flexDirection: "column", gap: 4 } },
           /*#__PURE__*/React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 6 } },
             /*#__PURE__*/React.createElement("div", null,
-              /*#__PURE__*/React.createElement("div", { style: { fontSize: 11, fontWeight: 700, color: "#0F172A" } }, alert.card_nome),
-              /*#__PURE__*/React.createElement("div", { style: { fontSize: 10, color: "#64748B" } }, alert.autor, " · ", alert.hora)
+              /*#__PURE__*/React.createElement("div", { style: { fontSize: 12, fontWeight: 700, color: "#0F172A" } }, alert.card_nome),
+              /*#__PURE__*/React.createElement("div", { style: { fontSize: 12, color: "#64748B" } }, alert.autor, " · ", alert.hora)
             ),
             /*#__PURE__*/React.createElement("button", { onClick: () => setNewComAlerts(p => p.filter(x => x.id !== alert.id)), style: { background: "none", border: "none", cursor: "pointer", color: "#CBD5E1", fontSize: 13, padding: 0, flexShrink: 0 } }, "✕")
           ),
@@ -1569,7 +1569,7 @@ function App() {
               if (card) { setSelected(card); setShowComPanel(false); }
               setNewComAlerts(p => p.filter(x => x.id !== alert.id));
             },
-            style: { alignSelf: "flex-start", padding: "3px 10px", border: "1px solid #BFDBFE", borderRadius: 6, background: "none", color: "#1E40AF", cursor: "pointer", fontSize: 11, fontWeight: 600 }
+            style: { alignSelf: "flex-start", padding: "3px 10px", border: "1px solid #BFDBFE", borderRadius: 6, background: "none", color: "#1E40AF", cursor: "pointer", fontSize: 12, fontWeight: 600 }
           }, "Abrir card e responder →")
         ))
       ),
