@@ -1,0 +1,28 @@
+/* Leva 3 - polimento: legibilidade, toque, foco e estados. Carregado por ultimo. */
+:root{--pol-foco:#2563eb;--pol-suave:#52657a}
+button,input,select,textarea{font:inherit}
+button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .15s ease}
+button:not(:disabled){cursor:pointer}
+button:not(:disabled):active{transform:translateY(1px)}
+button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pol-foco);outline-offset:2px}
+@media(hover:hover){button:not(:disabled):hover{filter:brightness(.97)}}
+header button,nav button,[role="tab"],.btn{min-height:40px}[draggable="true"] button,td button{min-height:36px}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]),select{min-height:40px}
+textarea{min-height:44px}
+small,.hint,.ajuda{font-size:12.5px;color:var(--pol-suave)}
+[style*="font-size: 9px"],[style*="font-size: 10px"],[style*="font-size: 10.5px"],[style*="font-size: 11px"],[style*="font-size:9px"],[style*="font-size:10px"],[style*="font-size:11px"]{font-size:12px!important;line-height:1.35}
+[style*="color: rgb(148, 163, 184)"]{color:var(--pol-suave)!important}
+[style*="color: rgb(203, 213, 225)"]{color:#64748b!important}
+[style*="color: rgb(156, 163, 175)"]{color:#52657a!important}
+.pol-ico{display:inline-flex;flex:none;align-items:center;justify-content:center;vertical-align:-3px}
+.pol-ico svg{display:block}[draggable="true"] [style*="white-space: nowrap"]{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+.pol-badge{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;height:auto!important;line-height:1.3;overflow-wrap:anywhere}
+.pol-vazio{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:28px 18px;color:var(--pol-suave);font-size:13.5px;line-height:1.5}
+.pol-vazio .pol-vazio-ico{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;background:#eef4ff;color:#2563eb}
+.pol-vazio strong{color:#1e293b;font-size:14.5px}
+.pol-vazio p{margin:0;max-width:42ch}
+.pol-vazio button{min-height:40px;padding:8px 16px;border-radius:10px}
+img,svg{max-width:100%}
+@media(max-width:720px){header button,nav button,[role="tab"]{min-height:44px}input:not([type="checkbox"]):not([type="radio"]),select,textarea{font-size:16px}.pol-vazio{padding:22px 14px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:not(:disabled):active{transform:none}}

@@ -2,13 +2,13 @@
 const SUBCOL_SPECS = [{
   key: "psiquiatria",
   label: "Psiquiatria",
-  emoji: "🧠",
+  icone: "brain",
   color: "#8B5CF6",
   keywords: ["psiquiatri", "psico"]
 }, {
   key: "pediatria",
   label: "Pediatria",
-  emoji: "👶",
+  icone: "baby",
   color: "#EC4899",
   keywords: ["pediatri", "pedi", "neonat", "rn de", "rn ", "recém"]
 }];
@@ -65,7 +65,7 @@ function GroupedCards({
       style: {
         fontSize: 10
       }
-    }, sc.emoji), /*#__PURE__*/React.createElement("span", {
+    }, React.createElement(PolIco, {nome: sc.icone, tamanho: 15})), /*#__PURE__*/React.createElement("span", {
       style: {
         fontSize: 9,
         fontWeight: 700,
@@ -144,7 +144,7 @@ function KCard({
     style: {
       fontSize: 9,
       fontWeight: 700,
-      color: "#94A3B8"
+      color: "#52657A"
     }
   }, "#", c.pr), /*#__PURE__*/React.createElement(StatusPill, {
     status: c.status
@@ -196,7 +196,7 @@ function KCard({
     grav: c.grav
   })), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 11,
+      fontSize: 12,
       color: "#374151",
       marginBottom: 5,
       whiteSpace: "nowrap",
@@ -205,7 +205,7 @@ function KCard({
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      color: "#CBD5E1"
+      color: "#64748B"
     }
   }, "HD: "), c.hd), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -223,7 +223,7 @@ function KCard({
     }
   }, c.setor && /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: 10,
+      fontSize: 12,
       background: "#F1F5F9",
       color: "#475569",
       padding: "1px 5px",
@@ -231,7 +231,7 @@ function KCard({
     }
   }, c.setor), c.rec && /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: 10,
+      fontSize: 12,
       background: "#EFF6FF",
       color: "#1E40AF",
       padding: "1px 5px",
@@ -242,7 +242,7 @@ function KCard({
   })), c.hosp && /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 4,
-      fontSize: 10,
+      fontSize: 12,
       color: "#64748B"
     }
   }, "→ ", /*#__PURE__*/React.createElement("strong", {
@@ -252,14 +252,14 @@ function KCard({
   }, c.hosp)), (c.data_resolucao || c.hora_resolucao) && /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 2,
-      fontSize: 10,
-      color: "#94A3B8"
+      fontSize: 12,
+      color: "#52657A"
     }
   }, "Finalizado na CROSS: ", [c.data_resolucao, c.hora_resolucao ? "às " + c.hora_resolucao : ""].filter(Boolean).join(" ")), (() => {
     if (!c.created_at) return null;
     const hrs = Math.floor((Date.now() - new Date(c.created_at).getTime()) / 3600000);
     if (hrs < 1) return null;
-    const color = hrs >= 24 ? "#EF4444" : hrs >= 12 ? "#F59E0B" : "#94A3B8";
+    const color = hrs >= 24 ? "#EF4444" : hrs >= 12 ? "#F59E0B" : "#52657A";
     return /*#__PURE__*/React.createElement("div", {
       style: {
         marginTop: 2,
@@ -299,30 +299,30 @@ function KanbanImportResultModal({ result, onClose }) {
       React.createElement("div", { style: { padding: "14px 20px", borderBottom: "1px solid #F1F5F9", display: "flex", justifyContent: "space-between", alignItems: "center" } },
         React.createElement("div", null,
           React.createElement("div", { style: { fontWeight: 700, fontSize: 15, color: "#0F172A" } }, hasErrors ? "⚠ Importação concluída com erros" : "✅ Importação concluída"),
-          React.createElement("div", { style: { fontSize: 11, color: "#94A3B8", marginTop: 2 } }, "Snapshot → Banco de dados")
+          React.createElement("div", { style: { fontSize: 12, color: "#52657A", marginTop: 2 } }, "Snapshot → Banco de dados")
         ),
-        React.createElement("button", { onClick: onClose, style: { background: "none", border: "none", cursor: "pointer", color: "#94A3B8", fontSize: 20, padding: 4 } }, "✕")
+        React.createElement("button", { onClick: onClose, style: { background: "none", border: "none", cursor: "pointer", color: "#52657A", fontSize: 20, padding: 4 } }, "✕")
       ),
       React.createElement("div", { style: { padding: "16px 20px" } },
         React.createElement("div", { style: { display: "flex", gap: 10, marginBottom: hasErrors ? 16 : 0 } },
           React.createElement("div", { style: { flex: 1, background: "#F0FDF4", border: "1px solid #86EFAC", borderRadius: 10, padding: "12px", textAlign: "center" } },
             React.createElement("div", { style: { fontSize: 24, fontWeight: 800, color: "#16A34A" } }, ok),
-            React.createElement("div", { style: { fontSize: 11, color: "#166534", marginTop: 2 } }, "importado" + (ok !== 1 ? "s" : "") + " com sucesso")
+            React.createElement("div", { style: { fontSize: 12, color: "#166534", marginTop: 2 } }, "importado" + (ok !== 1 ? "s" : "") + " com sucesso")
           ),
           hasErrors && React.createElement("div", { style: { flex: 1, background: "#FEF2F2", border: "1px solid #FCA5A5", borderRadius: 10, padding: "12px", textAlign: "center" } },
             React.createElement("div", { style: { fontSize: 24, fontWeight: 800, color: "#DC2626" } }, fails.length),
-            React.createElement("div", { style: { fontSize: 11, color: "#991B1B", marginTop: 2 } }, "não importado" + (fails.length !== 1 ? "s" : ""))
+            React.createElement("div", { style: { fontSize: 12, color: "#991B1B", marginTop: 2 } }, "não importado" + (fails.length !== 1 ? "s" : ""))
           ),
           React.createElement("div", { style: { flex: 1, background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: 10, padding: "12px", textAlign: "center" } },
             React.createElement("div", { style: { fontSize: 24, fontWeight: 800, color: "#475569" } }, total),
-            React.createElement("div", { style: { fontSize: 11, color: "#64748B", marginTop: 2 } }, "total processado" + (total !== 1 ? "s" : ""))
+            React.createElement("div", { style: { fontSize: 12, color: "#64748B", marginTop: 2 } }, "total processado" + (total !== 1 ? "s" : ""))
           )
         ),
         hasErrors && React.createElement("div", { style: { maxHeight: 220, overflowY: "auto", display: "flex", flexDirection: "column", gap: 6 } },
-          React.createElement("div", { style: { fontSize: 10, fontWeight: 700, color: "#991B1B", textTransform: "uppercase", letterSpacing: ".05em", marginBottom: 4 } }, "Registros não importados"),
+          React.createElement("div", { style: { fontSize: 12, fontWeight: 700, color: "#991B1B", textTransform: "uppercase", letterSpacing: ".05em", marginBottom: 4 } }, "Registros não importados"),
           fails.map((f, i) => React.createElement("div", { key: i, style: { padding: "8px 10px", border: "1px solid #FCA5A5", background: "#FEF2F2", borderRadius: 8 } },
             React.createElement("div", { style: { fontWeight: 700, fontSize: 12, color: "#0F172A" } }, f.nome),
-            React.createElement("div", { style: { fontSize: 11, color: "#991B1B", marginTop: 2, wordBreak: "break-word" } }, f.erro)
+            React.createElement("div", { style: { fontSize: 12, color: "#991B1B", marginTop: 2, wordBreak: "break-word" } }, f.erro)
           ))
         )
       ),
@@ -362,7 +362,7 @@ function KanbanDuplicatesModal({ cards, cols, onClose, onDel }) {
 
   if (groups.length === 0) return React.createElement("div", { style: { position: "fixed", inset: 0, background: "rgba(15,23,42,.5)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2000, padding: 16 } },
     React.createElement("div", { style: { background: "#fff", borderRadius: 16, width: "100%", maxWidth: 400, padding: 24, textAlign: "center", boxShadow: "0 20px 60px rgba(0,0,0,.22)" } },
-      React.createElement("div", { style: { fontSize: 32, marginBottom: 8 } }, "✅"),
+      React.createElement(PolIco, {nome: "check", tamanho: 32, style: {marginBottom: 8, color: "#16A34A"}}),
       React.createElement("div", { style: { fontWeight: 700, fontSize: 16, color: "#0F172A", marginBottom: 4 } }, "Sem duplicatas"),
       React.createElement("div", { style: { fontSize: 13, color: "#64748B", marginBottom: 16 } }, "Nenhum nome de paciente repetido encontrado."),
       React.createElement("button", { onClick: onClose, style: { padding: "8px 24px", borderRadius: 8, border: "none", background: "#0F172A", color: "#fff", fontWeight: 600, fontSize: 13, cursor: "pointer" } }, "Fechar")
@@ -374,10 +374,10 @@ function KanbanDuplicatesModal({ cards, cols, onClose, onDel }) {
       // header
       React.createElement("div", { style: { padding: "14px 20px", borderBottom: "1px solid #F1F5F9", display: "flex", justifyContent: "space-between", alignItems: "center", flexShrink: 0 } },
         React.createElement("div", null,
-          React.createElement("div", { style: { fontWeight: 700, fontSize: 15, color: "#0F172A" } }, "🔍 Verificação de duplicatas"),
-          React.createElement("div", { style: { fontSize: 11, color: "#94A3B8", marginTop: 2 } }, groups.length + " nome" + (groups.length !== 1 ? "s" : "") + " repetido" + (groups.length !== 1 ? "s" : "") + " · " + groups.reduce((a, g) => a + g.length, 0) + " cards envolvidos")
+          React.createElement("div", { style: { fontWeight: 700, fontSize: 15, color: "#0F172A" } }, React.createElement(PolIco, {nome: "search", tamanho: 16, style: {marginRight: 6}}), "Verificação de duplicatas"),
+          React.createElement("div", { style: { fontSize: 12, color: "#52657A", marginTop: 2 } }, groups.length + " nome" + (groups.length !== 1 ? "s" : "") + " repetido" + (groups.length !== 1 ? "s" : "") + " · " + groups.reduce((a, g) => a + g.length, 0) + " cards envolvidos")
         ),
-        React.createElement("button", { onClick: onClose, style: { background: "none", border: "none", cursor: "pointer", color: "#94A3B8", fontSize: 20, padding: 4 } }, "✕")
+        React.createElement("button", { onClick: onClose, style: { background: "none", border: "none", cursor: "pointer", color: "#52657A", fontSize: 20, padding: 4 } }, "✕")
       ),
       // body
       React.createElement("div", { style: { flex: 1, overflowY: "auto", padding: "12px 20px" } },
@@ -388,7 +388,7 @@ function KanbanDuplicatesModal({ cards, cols, onClose, onDel }) {
             // cabeçalho grupo
             React.createElement("div", { style: { padding: "8px 12px", background: "#EFF6FF", borderBottom: "1px solid #DBEAFE", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 } },
               React.createElement("div", { style: { fontWeight: 700, fontSize: 12, color: "#1E40AF" } }, visible[0].nome, React.createElement("span", { style: { fontWeight: 400, color: "#64748B", marginLeft: 6 } }, "(" + visible.length + " cards)")),
-              React.createElement("button", { onClick: () => markDups(visible), style: { padding: "3px 10px", border: "1px solid #BFDBFE", borderRadius: 6, background: "none", color: "#1E40AF", cursor: "pointer", fontSize: 11, fontWeight: 600 } }, "Marcar duplicatas")
+              React.createElement("button", { onClick: () => markDups(visible), style: { padding: "3px 10px", border: "1px solid #BFDBFE", borderRadius: 6, background: "none", color: "#1E40AF", cursor: "pointer", fontSize: 12, fontWeight: 600 } }, "Marcar duplicatas")
             ),
             // cards lado a lado
             React.createElement("div", { style: { display: "flex", gap: 10, padding: 10, flexWrap: "wrap" } },
@@ -401,19 +401,19 @@ function KanbanDuplicatesModal({ cards, cols, onClose, onDel }) {
                   style: { flex: "1 1 220px", minWidth: 200, maxWidth: 300, background: "#fff", border: "2px solid " + (isSel ? "#EF4444" : "#E2E8F0"), borderLeft: "4px solid " + gc.dot, borderRadius: 8, padding: "10px 12px", cursor: "pointer", transition: "border-color .15s", position: "relative" }
                 },
                   // checkbox
-                  React.createElement("div", { style: { position: "absolute", top: 8, right: 8, width: 18, height: 18, borderRadius: 4, border: "2px solid " + (isSel ? "#EF4444" : "#CBD5E1"), background: isSel ? "#EF4444" : "#fff", display: "flex", alignItems: "center", justifyContent: "center" } },
-                    isSel && React.createElement("span", { style: { color: "#fff", fontSize: 11, fontWeight: 800, lineHeight: 1 } }, "✓")
+                  React.createElement("div", { style: { position: "absolute", top: 8, right: 8, width: 18, height: 18, borderRadius: 4, border: "2px solid " + (isSel ? "#EF4444" : "#64748B"), background: isSel ? "#EF4444" : "#fff", display: "flex", alignItems: "center", justifyContent: "center" } },
+                    isSel && React.createElement("span", { style: { color: "#fff", fontSize: 12, fontWeight: 800, lineHeight: 1 } }, "✓")
                   ),
                   React.createElement("div", { style: { fontWeight: 700, fontSize: 12, color: "#0F172A", marginBottom: 6, paddingRight: 24, lineHeight: 1.3 } }, card.nome),
                   React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 3 } },
-                    React.createElement("div", { style: { fontSize: 10, color: "#94A3B8" } }, colLabel(card.col_id)),
-                    card.hd && React.createElement("div", { style: { fontSize: 11, color: "#374151" } }, React.createElement("span", { style: { color: "#CBD5E1" } }, "HD: "), card.hd),
-                    card.adm && React.createElement("div", { style: { fontSize: 11, color: "#64748B" } }, React.createElement("span", { style: { color: "#CBD5E1" } }, "Adm: "), card.adm),
-                    card.setor && React.createElement("div", { style: { fontSize: 11, color: "#64748B" } }, card.setor),
-                    card.rec && React.createElement("div", { style: { fontSize: 10, background: "#EFF6FF", color: "#1E40AF", padding: "1px 5px", borderRadius: 3, display: "inline-block", marginTop: 2 } }, card.rec),
-                    card.ficha_cross && React.createElement("div", { style: { fontSize: 10, color: "#94A3B8", marginTop: 2 } }, "Ficha: ", card.ficha_cross)
+                    React.createElement("div", { style: { fontSize: 12, color: "#52657A" } }, colLabel(card.col_id)),
+                    card.hd && React.createElement("div", { style: { fontSize: 12, color: "#374151" } }, React.createElement("span", { style: { color: "#64748B" } }, "HD: "), card.hd),
+                    card.adm && React.createElement("div", { style: { fontSize: 12, color: "#64748B" } }, React.createElement("span", { style: { color: "#64748B" } }, "Adm: "), card.adm),
+                    card.setor && React.createElement("div", { style: { fontSize: 12, color: "#64748B" } }, card.setor),
+                    card.rec && React.createElement("div", { style: { fontSize: 12, background: "#EFF6FF", color: "#1E40AF", padding: "1px 5px", borderRadius: 3, display: "inline-block", marginTop: 2 } }, card.rec),
+                    card.ficha_cross && React.createElement("div", { style: { fontSize: 12, color: "#52657A", marginTop: 2 } }, "Ficha: ", card.ficha_cross)
                   ),
-                  isSel && React.createElement("div", { style: { marginTop: 8, fontSize: 10, fontWeight: 700, color: "#EF4444", textTransform: "uppercase", letterSpacing: ".05em" } }, "Marcado para excluir")
+                  isSel && React.createElement("div", { style: { marginTop: 8, fontSize: 12, fontWeight: 700, color: "#EF4444", textTransform: "uppercase", letterSpacing: ".05em" } }, "Marcado para excluir")
                 );
               })
             )
