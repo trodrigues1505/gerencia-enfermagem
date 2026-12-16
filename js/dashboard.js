@@ -1989,7 +1989,7 @@ function DashAuditoria() {
 }
 
 /* ─── Configurações do painel: frota, metas e limites, cada valor com a data em que passa a valer ─── */
-function DashConfig({ cfg, userNome, recarregar, showT, hojeIso }) {
+function DashConfig({ cfg, userNome, recarregar, showT, hojeIso, onAbrirAuditoria }) {
   const h = React.createElement;
   const [aberto, setAberto] = useState(false);
   const [vigencia, setVigencia] = useState(hojeIso);
@@ -2074,7 +2074,7 @@ function DashConfig({ cfg, userNome, recarregar, showT, hojeIso }) {
               h("b", null, String(c.valor)),
               h("span", { className: "dsh-sub" }, "desde " + dashFmtBR(String(c.vigente_desde).slice(0, 10)) + (c.criado_por ? " · por " + c.criado_por : "")),
               h("button", { type: "button", className: "dsh-btn dsh-btn--sm dsh-btn--ghost dsh-btn--danger", style: { marginLeft: "auto" }, onClick: () => excluir(c) }, "excluir")))),
-      h(DashAuditoria, null)));
+      h("div", null, h("div", { className: "dsh-sep" }), h("button", { type: "button", className: "dsh-btn dsh-btn--ghost", onClick: onAbrirAuditoria, disabled: !onAbrirAuditoria }, "Registro de auditoria — abrir em Histórico > Auditoria"))));
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════════
@@ -2307,7 +2307,7 @@ function dashFmtMin(m) {
   return hh > 0 ? `${hh}h ${String(t % 60).padStart(2, "0")}min` : `${t}min`;
 }
 
-function Dashboard({ cards, cols, dashMode, setDashMode, isAdmin, lastPub, currentUser, discrepancias, onAbrirCard, onAbrirAcoes, onAbrirLivro, userNome, showT: showTProp }) {
+function Dashboard({ cards, cols, dashMode, setDashMode, isAdmin, lastPub, currentUser, discrepancias, onAbrirCard, onAbrirAcoes, onAbrirLivro, onAbrirAuditoria, userNome, showT: showTProp }) {
   const showT = showTProp || function () {};
   const [remocoes, setRemocoes] = useState([]);
   const [carregando, setCarregando] = useState(true);   // só a 1ª carga troca a tela inteira por "Carregando…"
@@ -3291,7 +3291,7 @@ function Dashboard({ cards, cols, dashMode, setDashMode, isAdmin, lastPub, curre
           } }, justSaving ? "Salvando..." : "Registrar"))),
 
     /* ══ Configurações do painel (frota, metas e limites): só administrador ══ */
-    isAdmin && h(DashConfig, { cfg, userNome, recarregar: recarregarCfg, showT, hojeIso }),
+    isAdmin && h(DashConfig, { cfg, userNome, recarregar: recarregarCfg, showT, hojeIso, onAbrirAuditoria }),
     verGlossario && h(DashGlossario, { onClose: () => setVerGlossario(false) }),
 
     /* Rodapé honesto sobre a base */
