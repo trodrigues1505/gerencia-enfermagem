@@ -1299,7 +1299,7 @@ function App() {
         isAdmin && view === "kanban" && /*#__PURE__*/React.createElement("button", {
           onClick: () => setSortByPriority(p => !p),
           style: { padding: "5px 12px", border: `1px solid ${sortByPriority ? "#3B82F6" : "#E2E8F0"}`, borderRadius: 7, background: sortByPriority ? "#EFF6FF" : "#fff", color: sortByPriority ? "#1D4ED8" : "#64748B", cursor: "pointer", fontSize: 12, fontWeight: sortByPriority ? 700 : 400, transition: "all .15s" }
-        }, sortByPriority ? "🔢 Prioridade ✓" : React.createElement(PolIco, {nome: "list", tamanho: 15, style: {marginRight: 6}}), "Prioridade"),
+        }, React.createElement(PolIco, {nome: "list", tamanho: 15, style: {marginRight: 6}}), sortByPriority ? "Prioridade ✓" : "Prioridade"),
         isAdmin && view === "kanban" && (showNewCol ?
           /*#__PURE__*/React.createElement("div", { style: { display: "flex", gap: 6, alignItems: "center" } },
             /*#__PURE__*/React.createElement("input", {
