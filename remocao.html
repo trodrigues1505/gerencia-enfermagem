@@ -202,7 +202,7 @@ select.fsel{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:7px;color:
 </style>
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><div style="padding:40px 20px;text-align:center;color:#475569;font-size:14px">Verificando sessão…</div></div>
 <script type="text/babel">
 const { useState, useEffect, useCallback, useMemo, useRef } = React;
 
@@ -234,10 +234,10 @@ async function sbAuthClient(){
   _sbAuth = window.supabase.createClient(SB_URL, SB_KEY);
   return _sbAuth;
 }
-async function aplicarSessao(){
+let _rootReact = null; function montar(el){ if(!_rootReact) _rootReact = ReactDOM.createRoot(document.getElementById("root")); _rootReact.render(el); } function mostrarSemSessao(){ montar(<div style={{minHeight:"100vh",display:"flex",alignItems:"center",justifyContent:"center",padding:20}}><div style={{maxWidth:440,background:"#fff",border:"1px solid #E2E8F0",borderRadius:16,padding:28,textAlign:"center",boxShadow:"0 8px 30px rgba(15,23,42,.08)"}}><div style={{fontSize:32,marginBottom:10}}>🔒</div><h1 style={{fontSize:18,marginBottom:10}}>Você está sem sessão</h1><p style={{fontSize:13,color:"#475569",lineHeight:1.6,marginBottom:8}}>A planilha de remoção só mostra dados após o login. Sem sessão ela apareceria vazia ou zerada — e isso <b>não</b> é dado real.</p><p style={{fontSize:13,color:"#475569",lineHeight:1.6,marginBottom:18}}>Faça login para continuar. Quem não edita vê, após entrar, a visualização pública somente leitura do último snapshot publicado.</p><a href="index.html" style={{display:"inline-block",background:"#0F172A",color:"#fff",padding:"10px 22px",borderRadius:10,fontSize:13,fontWeight:700,textDecoration:"none"}}>Fazer login</a></div></div>); } async function aplicarSessao(){
   const sb = await sbAuthClient();
   const { data } = await sb.auth.getSession();
-  if(!data.session){ window.location.href = "index.html"; return null; }
+  if(!data.session){ mostrarSemSessao(); return null; }
   H.Authorization = `Bearer ${data.session.access_token}`;
   try{
     const pr = await fetch(`${SB_URL}/rest/v1/users?auth_uid=eq.${data.session.user.id}&select=role,status,can_planilha&limit=1`,{headers:H});
@@ -247,7 +247,7 @@ async function aplicarSessao(){
   }catch(e){ PODE_EDITAR = false; }
   sb.auth.onAuthStateChange((_e,sess)=>{
     H.Authorization = `Bearer ${sess?.access_token || SB_KEY}`;
-    if(!sess) window.location.href = "index.html";
+    if(!sess) mostrarSemSessao();
   });
   return data.session;
 }
@@ -2534,7 +2534,7 @@ function App(){
 // So monta o app depois de aplicar a sessao — evita a primeira rajada de
 // requisicoes sair anonima e voltar vazia, o que pareceria "banco sem dados".
 aplicarSessao().then(sess=>{
-  if(sess) ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  if(sess) montar(<App/>);
 });
 
 </script>
