@@ -24,7 +24,7 @@ function Btn({
   variant = "primary",
   style: ex = {},
   disabled = false,
-  type = "button"
+  type = "button", className, title, ...rest
 }) {
   const v = {
     primary: {
@@ -53,7 +53,7 @@ function Btn({
       border: "none"
     }
   };
-  return /*#__PURE__*/React.createElement("button", {
+  return /*#__PURE__*/React.createElement("button", { ...rest, className: className, title: title,
     type: type,
     onClick: onClick,
     disabled: disabled,
