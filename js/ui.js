@@ -58,7 +58,7 @@ function Btn({
     onClick: onClick,
     disabled: disabled,
     style: {
-      padding: "7px 16px",
+      padding: "8px 14px", minHeight: 40, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6, whiteSpace: "nowrap", flexShrink: 0, fontFamily: "inherit", boxSizing: "border-box",
       borderRadius: 8,
       fontSize: 13,
       fontWeight: 600,
