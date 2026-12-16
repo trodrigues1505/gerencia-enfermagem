@@ -1089,7 +1089,7 @@ function App() {
     return sortCol.dir === "asc" ? av.localeCompare(bv, "pt") : bv.localeCompare(av, "pt");
   }) : filtered;
 
-  /* Selo do snapshot publicado. Limiar de dado velho: mais de 24h desde a publicação (só aviso visual, não bloqueia a leitura). Autor só aparece se vier no registro da publicação. */ const pubVelha = !!(lastPubAt && Date.now() - lastPubAt > 24 * 3600 * 1000); const seloPub = lastPub ? `Publicado em ${lastPub}` + (lastPubAutor ? ` por ${lastPubAutor}` : "") + (pubVelha ? " · ⚠ dado publicado há mais de 24h — pode estar desatualizado" : "") : "ainda não publicado"; // ===== Renderização =====
+  /* Selo do snapshot publicado. Limiar de dado velho: mais de 24h desde a publicação (só aviso visual, não bloqueia a leitura). Autor só aparece se vier no registro da publicação. */ const pubVelha = !!(lastPubAt && Date.now() - lastPubAt > 24 * 3600 * 1000); const seloPub = lastPub ? `Publicado em ${lastPub}` + (lastPubAutor && !/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(lastPubAutor) ? ` por ${lastPubAutor}` : "") + (pubVelha ? " · ⚠ dado publicado há mais de 24h — pode estar desatualizado" : "") : "ainda não publicado"; // ===== Renderização =====
   if (bootAuth) return /*#__PURE__*/React.createElement("div", {
     style: { minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center", background:"#F1F5F9", color:"#94A3B8", fontSize:13 }
   }, "Carregando…");
@@ -1240,7 +1240,7 @@ function App() {
         onClick: () => setBannerOpen(o => !o),
         style: { padding: "5px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, cursor: "pointer" }
       },
-        /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, color: pubVelha ? "#B91C1C" : "#92400E", fontWeight: pubVelha ? 700 : 500 } }, "✎ Modo de edição · ", seloPub),
+        /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, color: pubVelha ? "#B91C1C" : "#92400E", fontWeight: pubVelha ? 700 : 500 } }, "✎ Modo de edição — ", seloPub),
         /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, color: "#92400E", transition: "transform .2s", display: "inline-block", transform: bannerOpen ? "rotate(180deg)" : "rotate(0deg)" } }, "▾")
       ),
       /* Conteúdo expandível */
@@ -1259,7 +1259,7 @@ function App() {
     !isAdmin && /*#__PURE__*/React.createElement("div", {
       style: { background: "#EFF6FF", borderBottom: "1px solid #BFDBFE", padding: "5px 20px", display: "flex", alignItems: "center", gap: 8 }
     },
-      /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, color: "#1E40AF", fontWeight: 500 } }, "👁 Visualização pública somente leitura · ", seloPub)
+      /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, color: "#1E40AF", fontWeight: 500 } }, "👁 Visualização pública somente leitura — ", seloPub)
     ),
     showAcoes && React.createElement(AcoesEnfermagem, { currentUser: currentUser, userId: userId, onClose: () => setShowAcoes(false) }),
     showLivro && /*#__PURE__*/React.createElement(LivroSaida, { currentUser: currentUser, userId: userId, onClose: () => setShowLivro(false), onPendentesChange: n => setPendentesCount(n) }),
