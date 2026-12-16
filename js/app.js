@@ -59,7 +59,7 @@ function App() {
   const [importResult, setImportResult] = useState(null);
   const [showLivro, setShowLivro] = useState(false);
   const [pendentesCount, setPendentesCount] = useState(0);
-  const [bannerOpen, setBannerOpen] = useState(false);
+  const [bannerOpen, setBannerOpen] = useState(false); const [showMais, setShowMais] = useState(null); const [showAjuda, setShowAjuda] = useState(false); const [legendaAberta, setLegendaAberta] = useState(false);
   const [showAcoes, setShowAcoes] = useState(false);
   const dragId = useRef(null);
   const dragOverCol = useRef(null);
@@ -356,7 +356,7 @@ function App() {
 
   useEffect(() => {
     function handleKey(e) {
-      if (!currentUser || !isAdmin) return;
+      if (!currentUser) return; const emCampo = e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT" || e.target.isContentEditable); if (e.key === "?" && !emCampo) { e.preventDefault(); setShowAjuda(p => !p); return; } if (e.key === "Escape") { setShowAjuda(false); setShowMais(null); } if (!isAdmin) return;
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
       if (e.key === "n" || e.key === "N") {
         e.preventDefault();
@@ -1087,7 +1087,7 @@ function App() {
   const sortedFiltered = sortCol ? [...filtered].sort((a,b) => {
     const av = (a[sortCol.key] || "").toString().toLowerCase(), bv = (b[sortCol.key] || "").toString().toLowerCase();
     return sortCol.dir === "asc" ? av.localeCompare(bv, "pt") : bv.localeCompare(av, "pt");
-  }) : filtered;
+  }) : sortByPriority ? [...filtered].sort((a, b) => { const pa = a.pr ? parseInt(a.pr) : 9999; const pb = b.pr ? parseInt(b.pr) : 9999; if (pa !== pb) return pa - pb; return chaveFinalizacaoCross(a).localeCompare(chaveFinalizacaoCross(b)); }) : filtered;
 
   /* Selo do snapshot publicado. Limiar de dado velho: mais de 24h desde a publicação (só aviso visual, não bloqueia a leitura). Autor só aparece se vier no registro da publicação. */ const pubVelha = !!(lastPubAt && Date.now() - lastPubAt > 24 * 3600 * 1000); const seloPub = lastPub ? `Publicado em ${lastPub}` + (lastPubAutor && !/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(lastPubAutor) ? ` por ${lastPubAutor}` : "") + (pubVelha ? " · ⚠ dado publicado há mais de 24h — pode estar desatualizado" : "") : "ainda não publicado"; // ===== Renderização =====
   if (bootAuth) return /*#__PURE__*/React.createElement("div", {
@@ -1108,14 +1108,14 @@ function App() {
   );
 
   // Funções de navegação
-  const NavBtn = ({ id, label }) => /*#__PURE__*/React.createElement("button", {
+  const NavBtn = ({ id, label }) => /*#__PURE__*/React.createElement("button", { className: "ge-nav-item", "aria-current": view === id ? "page" : undefined,
     onClick: () => setView(id),
     style: {
       padding: "8px 14px", minHeight: 40,
       borderRadius: 6,
       border: "none",
       fontSize: 12,
-      fontWeight: view === id ? 600 : 400,
+      display: "inline-flex", alignItems: "center", gap: 6, fontFamily: "inherit", height: 40, boxSizing: "border-box", fontWeight: view === id ? 600 : 400,
       background: view === id ? "#0F172A" : "transparent",
       color: view === id ? "#fff" : "#64748B",
       cursor: "pointer",
@@ -1128,7 +1128,7 @@ function App() {
   function KanbanDropdown({ view, setView }) {
     const [open, setOpen] = React.useState(false);
     const [pos, setPos] = React.useState({ top: 0, left: 0 });
-    const btnRef = React.useRef(null);
+    const btnRef = React.useRef(null); React.useEffect(() => { if (!open) return; const aoTeclar = e => { if (e.key === "Escape") setOpen(false); }; window.addEventListener("keydown", aoTeclar); return () => window.removeEventListener("keydown", aoTeclar); }, [open]);
     const SUB = [["lista","Lista"],["calendario","Calendário"],["timeline","Linha do Tempo"]];
     const isSubView = SUB.some(s => s[0] === view);
     const activeLabel = isSubView ? SUB.find(s => s[0] === view)[1] : "Kanban";
@@ -1140,21 +1140,21 @@ function App() {
       setOpen(true);
     }
     return /*#__PURE__*/React.createElement("div", {
-      style: { position:"relative", display:"inline-block", flexShrink: 0 },
+      style: { position:"relative", display:"inline-flex", flexShrink: 0 },
       onMouseEnter: handleEnter,
       onMouseLeave: () => setOpen(false)
     },
       /*#__PURE__*/React.createElement("button", {
-        ref: btnRef,
-        onClick: () => setView("kanban"),
+        ref: btnRef, className: "ge-nav-item", "aria-haspopup": "menu", "aria-expanded": open,
+        onClick: () => setView("kanban"), onFocus: handleEnter,
         style: {
-          padding:"5px 14px", borderRadius:6, border:"none", fontSize:12,
+          padding:"8px 14px", minHeight:40, height:40, boxSizing:"border-box", whiteSpace:"nowrap", flexShrink:0, borderRadius:6, border:"none", fontSize:12,
           fontWeight: view==="kanban"||isSubView ? 600 : 400,
           background: view==="kanban"||isSubView ? "#0F172A" : "transparent",
           color: view==="kanban"||isSubView ? "#fff" : "#64748B",
-          cursor:"pointer", display:"inline-flex", alignItems:"center", gap:4, fontFamily:"inherit"
+          cursor:"pointer", display:"inline-flex", alignItems:"center", gap:6, fontFamily:"inherit"
         }
-      }, React.createElement(PolIco, {nome: "clipboard", tamanho: 15, style: {marginRight: 6}}), activeLabel, " ▾"),
+      }, React.createElement(PolIco, {nome: "clipboard", tamanho: 15}), activeLabel, React.createElement("span", {"aria-hidden": true}, "▾")),
       open && ReactDOM.createPortal(
         /*#__PURE__*/React.createElement("div", {
           onMouseEnter: () => setOpen(true),
@@ -1218,7 +1218,7 @@ function App() {
           )
         ),
         /*#__PURE__*/React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 6 } },
-          isAdmin && /*#__PURE__*/React.createElement("button", { onClick: () => setShowShare(true), style: { padding: "6px 12px", border: "none", borderRadius: 7, background: "#25D366", color: "#fff", cursor: "pointer", fontSize: 12, fontWeight: 700 } }, React.createElement(PolIco, {nome: "share", tamanho: 15, style: {marginRight: 6}}), "WhatsApp"),
+          null,
           isAdmin && /*#__PURE__*/React.createElement("button", { onClick: () => setShowPub(true), style: { padding: "6px 14px", border: "none", borderRadius: 7, background: "#16A34A", color: "#fff", cursor: "pointer", fontSize: 12, fontWeight: 700 } }, "↑ Publicar"),
           newComAlerts.length > 0 && /*#__PURE__*/React.createElement("button", {
             onClick: () => setShowComPanel(true),
@@ -1252,7 +1252,7 @@ function App() {
           /*#__PURE__*/React.createElement("button", { onClick: () => setShowDuplicates(true), title: "Verificar pacientes com nomes repetidos", style: { padding: "3px 10px", border: "1px solid #FDE68A", borderRadius: 5, background: "none", color: "#92400E", cursor: "pointer", fontSize: 11 } }, "🔍 Duplicatas"),
           /*#__PURE__*/React.createElement("button", { onClick: onDelAll, title: "Excluir todos os cards do Kanban", style: { padding: "3px 10px", border: "1px solid #FCA5A5", borderRadius: 5, background: "none", color: "#B91C1C", cursor: "pointer", fontSize: 12, fontWeight: 600 } }, "🗑 Limpar todos os cards")
         ),
-        /*#__PURE__*/React.createElement("span", { style: { fontSize: 12, color: "#92400E" } }, "Atalhos: ", /*#__PURE__*/React.createElement("kbd", { style: { background: "#FDE68A", padding: "1px 4px", borderRadius: 3, fontFamily: "monospace" } }, "N"), " novo paciente\u00A0", /*#__PURE__*/React.createElement("kbd", { style: { background: "#FDE68A", padding: "1px 4px", borderRadius: 3, fontFamily: "monospace" } }, "P"), " publicar\u00A0", /*#__PURE__*/React.createElement("kbd", { style: { background: "#FDE68A", padding: "1px 4px", borderRadius: 3, fontFamily: "monospace" } }, "Esc"), " fechar")
+        /*#__PURE__*/React.createElement("span", { style: { fontSize: 12, color: "#92400E" } }, "Atalhos: ? ajuda · ", /*#__PURE__*/React.createElement("kbd", { style: { background: "#FDE68A", padding: "1px 4px", borderRadius: 3, fontFamily: "monospace" } }, "N"), " novo paciente\u00A0", /*#__PURE__*/React.createElement("kbd", { style: { background: "#FDE68A", padding: "1px 4px", borderRadius: 3, fontFamily: "monospace" } }, "P"), " publicar\u00A0", /*#__PURE__*/React.createElement("kbd", { style: { background: "#FDE68A", padding: "1px 4px", borderRadius: 3, fontFamily: "monospace" } }, "Esc"), " fechar")
       )
       )
     ),
@@ -1275,31 +1275,31 @@ function App() {
         /*#__PURE__*/React.createElement("div", { className: "ge-nav-inner", style: { background: "#fff", border: "1px solid #E2E8F0", borderRadius: 8, padding: "2px", display: "flex", gap: 1, flexShrink: 0, minWidth: "max-content" } },
           /*#__PURE__*/React.createElement(NavBtn, { id: "dashboard", label: [React.createElement(PolIco, {key: "i", nome: "chart", tamanho: 15, style: {marginRight: 6}}), "Dashboard"] }),
           /*#__PURE__*/React.createElement(KanbanDropdown, { view: view, setView: setView }),
-          /*#__PURE__*/React.createElement("a", { href: "remocao.html", style: { padding: "8px 14px", minHeight: 40, borderRadius: 6, border: "none", fontSize: 12, fontWeight: 400, background: "transparent", color: "#64748B", cursor: "pointer", textDecoration: "none", display: "inline-flex", alignItems: "center" , flexShrink: 0, whiteSpace: "nowrap" } }, React.createElement(PolIco, {nome: "truck", tamanho: 15, style: {marginRight: 6}}), "Remoção"),
+          /*#__PURE__*/React.createElement("a", { href: "remocao.html", className: "ge-nav-item", style: { padding: "8px 14px", minHeight: 40, borderRadius: 6, border: "none", fontSize: 12, fontWeight: 400, background: "transparent", color: "#64748B", cursor: "pointer", textDecoration: "none", display: "inline-flex", alignItems: "center" , flexShrink: 0, whiteSpace: "nowrap" } }, React.createElement(PolIco, {nome: "truck", tamanho: 15, style: {marginRight: 6}}), "Remoção"),
           podeLivro && /*#__PURE__*/React.createElement("div", { className: "livro-btn", style: { flexShrink: 0 } }, /*#__PURE__*/React.createElement("button", { onClick: () => setShowLivro(true), style: { padding: "8px 14px", minHeight: 40, borderRadius: 6, border: "none", fontSize: 12, fontWeight: 400, background: "transparent", color: "#64748B", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5 } }, React.createElement(PolIco, {nome: "book", tamanho: 15, style: {marginRight: 6}}), "Livro de Saída"), pendentesCount > 0 && /*#__PURE__*/React.createElement("span", { className: "livro-badge" }, pendentesCount)),
           /*#__PURE__*/React.createElement("div", { className: "livro-btn", style: { flexShrink: 0 } }, /*#__PURE__*/React.createElement("button", { onClick: () => setShowAcoes(true), title: "Tarefas de enfermagem persistentes entre turnos", style: { padding: "8px 14px", minHeight: 40, borderRadius: 6, border: "none", fontSize: 12, fontWeight: 400, background: "transparent", color: "#64748B", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5 } }, React.createElement(PolIco, {nome: "check", tamanho: 15, style: {marginRight: 6}}), "Ações")),
           isAdmin && /*#__PURE__*/React.createElement(NavBtn, { id: "usuarios", label: [React.createElement(PolIco, {key: "i", nome: "users", tamanho: 15, style: {marginRight: 6}}), "Profissionais"] }),
           isAdmin && /*#__PURE__*/React.createElement(NavBtn, { id: "historico", label: [React.createElement(PolIco, {key: "i", nome: "clock", tamanho: 15, style: {marginRight: 6}}), "Histórico"] }),
           isAdmin && /*#__PURE__*/React.createElement(NavBtn, { id: "publicacoes", label: [React.createElement(PolIco, {key: "i", nome: "file", tamanho: 15, style: {marginRight: 6}}), "Publicações"] })
         ),
-        /*#__PURE__*/React.createElement("input", {
-          placeholder: view === "usuarios" ? "Buscar profissional…" : "Buscar…",
+        (view === "kanban" || view === "lista" || view === "usuarios") && /*#__PURE__*/React.createElement("input", {
+          className: "ge-busca", "aria-label": view === "usuarios" ? "Buscar profissional" : "Buscar por nome, HD, setor ou leito, recurso ou hospital", placeholder: view === "usuarios" ? "Buscar profissional…" : "Buscar nome, HD, setor/leito, recurso ou hospital…",
           value: search,
           onChange: e => setSearch(e.target.value),
-          style: { padding: "6px 12px", border: "1px solid #E2E8F0", borderRadius: 8, fontSize: 12, color: "#0F172A", width: 220, background: "#fff", fontFamily: "inherit" }
+          style: { padding: "8px 12px", minHeight: 40, height: 40, boxSizing: "border-box", border: "1px solid #E2E8F0", borderRadius: 8, fontSize: 12, color: "#0F172A", width: 220, background: "#fff", fontFamily: "inherit" }
         }),
-        /*#__PURE__*/React.createElement("select", {
+        (view === "kanban" || view === "lista") && /*#__PURE__*/React.createElement("select", {
           value: fGrav,
           onChange: e => setFGrav(e.target.value),
-          style: { padding: "6px 10px", border: "1px solid #E2E8F0", borderRadius: 8, fontSize: 12, color: "#374151", background: "#fff", fontFamily: "inherit" }
+          "aria-label": "Filtrar por gravidade", style: { padding: "8px 10px", minHeight: 40, height: 40, boxSizing: "border-box", whiteSpace: "nowrap", flexShrink: 0, border: "1px solid #E2E8F0", borderRadius: 8, fontSize: 12, fontFamily: "inherit", color: "#374151", background: "#fff", fontFamily: "inherit" }
         },
           /*#__PURE__*/React.createElement("option", { value: "all" }, "Todas as gravidades"),
           Object.entries(GC).map(([k, v]) => /*#__PURE__*/React.createElement("option", { key: k, value: k }, v.emoji, " ", v.label))
         ),
-        isAdmin && view === "kanban" && /*#__PURE__*/React.createElement("button", {
-          onClick: () => setSortByPriority(p => !p),
-          style: { padding: "5px 12px", border: `1px solid ${sortByPriority ? "#3B82F6" : "#E2E8F0"}`, borderRadius: 7, background: sortByPriority ? "#EFF6FF" : "#fff", color: sortByPriority ? "#1D4ED8" : "#64748B", cursor: "pointer", fontSize: 12, fontWeight: sortByPriority ? 700 : 400, transition: "all .15s" }
-        }, React.createElement(PolIco, {nome: "list", tamanho: 15, style: {marginRight: 6}}), sortByPriority ? "Prioridade ✓" : "Prioridade"),
+        isAdmin && (view === "kanban" || view === "lista") && /*#__PURE__*/React.createElement("button", {
+          onClick: () => setSortByPriority(p => !p), "aria-pressed": sortByPriority, title: sortByPriority ? "Ordenação por prioridade ativa — clique para desativar" : "Ordenar por prioridade",
+          style: { padding: "8px 14px", minHeight: 40, height: 40, boxSizing: "border-box", display: "inline-flex", alignItems: "center", gap: 6, whiteSpace: "nowrap", flexShrink: 0, fontFamily: "inherit", border: `1px solid ${sortByPriority ? "#3B82F6" : "#E2E8F0"}`, borderRadius: 7, background: sortByPriority ? "#EFF6FF" : "#fff", color: sortByPriority ? "#1D4ED8" : "#64748B", cursor: "pointer", fontSize: 12, fontWeight: sortByPriority ? 700 : 400, transition: "all .15s" }
+        }, React.createElement(PolIco, {nome: "list", tamanho: 15}), sortByPriority ? "Prioridade: ativa ✓" : "Prioridade: inativa"),
         isAdmin && view === "kanban" && (showNewCol ?
           /*#__PURE__*/React.createElement("div", { style: { display: "flex", gap: 6, alignItems: "center" } },
             /*#__PURE__*/React.createElement("input", {
@@ -1313,9 +1313,9 @@ function App() {
             /*#__PURE__*/React.createElement(Btn, { onClick: addColumn, style: { padding: "6px 12px", fontSize: 12 } }, "✓"),
             /*#__PURE__*/React.createElement(Btn, { variant: "ghost", onClick: () => { setShowNewCol(false); setNewColName(""); }, style: { padding: "6px 10px", fontSize: 12 } }, "✕")
           ) :
-          /*#__PURE__*/React.createElement(Btn, { variant: "ghost", onClick: () => { setShowNewCol(true); setTimeout(() => newColRef.current?.focus(), 50); }, style: { fontSize: 12, padding: "6px 12px" } }, "+ Coluna")
+          null
         ),
-        isAdmin && view !== "usuarios" && /*#__PURE__*/React.createElement(Btn, { onClick: () => newCard(), style: { marginLeft: "auto", fontSize: 12, padding: "6px 16px" } }, "+ Paciente")
+        (view === "kanban" || view === "lista" || view === "usuarios") && (search || fGrav !== "all" || sortByPriority || sortCol) && /*#__PURE__*/React.createElement(Btn, { variant: "ghost", onClick: () => { setSearch(""); setFGrav("all"); setSortByPriority(false); setSortCol(null); }, style: { fontSize: 12 } }, React.createElement(PolIco, {nome: "x", tamanho: 15}), "Limpar filtros"), isAdmin && /*#__PURE__*/React.createElement(Btn, { variant: "ghost", "aria-haspopup": "menu", "aria-expanded": !!showMais, "aria-label": "Mais ações: nova coluna, exportar e WhatsApp", title: "Mais ações", onClick: e => { const r = e.currentTarget.getBoundingClientRect(); setShowMais(p => p ? null : { top: r.bottom + 6, right: Math.max(8, window.innerWidth - r.right) }); }, style: { fontSize: 12 } }, React.createElement(PolIco, {nome: "ellipsis", tamanho: 18}), "Mais"), showMais && ReactDOM.createPortal(React.createElement("div", { style: { position: "fixed", inset: 0, zIndex: 9998 }, onClick: () => setShowMais(null) }, React.createElement("div", { role: "menu", "aria-label": "Mais ações", onClick: e => e.stopPropagation(), onKeyDown: e => { if (e.key === "Escape") setShowMais(null); }, style: { position: "fixed", top: showMais.top, right: showMais.right, minWidth: 270, background: "#fff", border: "1px solid #E2E8F0", borderRadius: 12, boxShadow: "0 16px 40px rgba(15,23,42,.18)", padding: 6, zIndex: 9999 } }, React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", autoFocus: true, onClick: () => { setShowMais(null); setView("kanban"); setShowNewCol(true); setTimeout(() => { if (newColRef.current) newColRef.current.focus(); }, 80); } }, React.createElement(PolIco, {nome: "columns", tamanho: 16}), "Nova coluna"), React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", onClick: () => { setShowMais(null); setShowShare(true); } }, React.createElement(PolIco, {nome: "download", tamanho: 16}), "Exportar (PNG, PDF, Excel)"), React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", onClick: () => { setShowMais(null); setShowShare(true); } }, React.createElement(PolIco, {nome: "share", tamanho: 16}), "Compartilhar no WhatsApp"))), document.body), /*#__PURE__*/React.createElement(Btn, { variant: "ghost", "aria-label": "Ajuda de atalhos de teclado", title: "Atalhos de teclado (?) ", onClick: () => setShowAjuda(true), style: { fontSize: 12 } }, React.createElement(PolIco, {nome: "help", tamanho: 16}), "? Atalhos"), isAdmin && view !== "usuarios" && /*#__PURE__*/React.createElement(Btn, { className: "ge-paciente", onClick: () => newCard(), style: { marginLeft: "auto", fontSize: 12, padding: "6px 16px" } }, "+ Paciente")
       ),
 
       loading && /*#__PURE__*/React.createElement("div", { style: { textAlign: "center", padding: 48, color: "#52657A", fontSize: 14 } }, "Carregando dados…"),
@@ -1343,7 +1343,7 @@ function App() {
       ),
       !loading && view === "kanban" && /*#__PURE__*/React.createElement("div", { style: { isolation: "isolate" } },
         /*#__PURE__*/React.createElement("div", { style: { display: "flex", gap: 12, marginBottom: 12, flexWrap: "wrap" } },
-          Object.entries(GC).map(([k, v]) => /*#__PURE__*/React.createElement("div", { key: k, style: { display: "flex", alignItems: "center", gap: 4, fontSize: 12, color: "#64748B" } }, /*#__PURE__*/React.createElement("span", null, v.emoji), v.label))
+          React.createElement("button", { type: "button", className: "ge-legenda-btn", "aria-expanded": legendaAberta, onClick: () => setLegendaAberta(p => !p), style: { border: "1px solid #E2E8F0", background: "#fff", color: "#334155", fontSize: 12, fontFamily: "inherit", fontWeight: 600, cursor: "pointer" } }, React.createElement(PolIco, {nome: "info", tamanho: 15}), legendaAberta ? "Ocultar legenda de gravidades" : "Mostrar legenda de gravidades"), legendaAberta && Object.entries(GC).map(([k, v]) => /*#__PURE__*/React.createElement("div", { key: k, style: { display: "flex", alignItems: "center", gap: 4, fontSize: 12, color: "#64748B" } }, /*#__PURE__*/React.createElement("span", null, v.emoji), v.label))
         ),
         !isAdmin && !pubCards && /*#__PURE__*/React.createElement("div", { style: { background: "#FEF3C7", border: "1px solid #FDE68A", borderRadius: 10, padding: "14px 16px", marginBottom: 16, fontSize: 13, color: "#92400E" } }, "⚠️ Nenhuma versão publicada ainda. Aguarde a administradora publicar o Kanban."),
         /*#__PURE__*/React.createElement("div", { id: "kanban-board", style: { display: "flex", gap: 8, alignItems: "start", overflowX: "auto", paddingBottom: 8 } },
@@ -1515,7 +1515,7 @@ function App() {
       onAddComment: onAddComment,
       onDelComment: cid => onDelComment(cid, selected.id)
     }),
-    showPub && /*#__PURE__*/React.createElement(PubModal, { onClose: () => setShowPub(false), onPub: onPub, cards: cards, cols: cols }),
+    showAjuda && ReactDOM.createPortal(React.createElement("div", { style: { position: "fixed", inset: 0, background: "rgba(15,23,42,.45)", zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }, onClick: () => setShowAjuda(false) }, React.createElement("div", { role: "dialog", "aria-modal": true, "aria-label": "Atalhos de teclado", className: "ge-ajuda", onClick: e => e.stopPropagation(), style: { background: "#fff", borderRadius: 16, padding: 22, width: "min(460px, 100%)", boxShadow: "0 24px 60px rgba(15,23,42,.25)", color: "#1E293B" } }, React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 14 } }, React.createElement("h2", { style: { margin: 0, fontSize: 18 } }, "Atalhos de teclado"), React.createElement("button", { type: "button", autoFocus: true, "aria-label": "Fechar ajuda de atalhos", onClick: () => setShowAjuda(false), style: { minHeight: 40, padding: "8px 12px", border: "1px solid #E2E8F0", borderRadius: 8, background: "#fff", cursor: "pointer", fontFamily: "inherit" } }, "Fechar")), React.createElement("ul", { style: { listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 12, fontSize: 14, lineHeight: 1.5 } }, React.createElement("li", null, React.createElement("kbd", null, "?"), " Abrir ou fechar esta ajuda"), React.createElement("li", null, React.createElement("kbd", null, "N"), " Novo paciente (somente administrador, fora de campos de texto)"), React.createElement("li", null, React.createElement("kbd", null, "P"), " Publicar (somente administrador, fora de campos de texto)"), React.createElement("li", null, React.createElement("kbd", null, "Esc"), " Fechar ajuda, menus, card aberto e janelas de publicar, compartilhar e configurações"), React.createElement("li", null, React.createElement("kbd", null, "Enter"), " Confirmar o nome da nova coluna; ", React.createElement("kbd", null, "Esc"), " cancelar a nova coluna")))), document.body), showPub && /*#__PURE__*/React.createElement(PubModal, { onClose: () => setShowPub(false), onPub: onPub, cards: cards, cols: cols }),
     showShare && /*#__PURE__*/React.createElement(ShareModal, {
       onClose: () => setShowShare(false),
       settings: settings,
