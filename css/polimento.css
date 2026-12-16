@@ -7,7 +7,7 @@ button:not(:disabled):active{transform:translateY(1px)}
 button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pol-foco);outline-offset:2px}
 @media(hover:hover){button:not(:disabled):hover{filter:brightness(.97)}}
-header button,nav button,[role="tab"],.btn{min-height:40px}
+header button,nav button,[role="tab"],.btn{min-height:40px}[draggable="true"] button,td button{min-height:36px}
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]),select{min-height:40px}
 textarea{min-height:44px}
 small,.hint,.ajuda{font-size:12.5px;color:var(--pol-suave)}
