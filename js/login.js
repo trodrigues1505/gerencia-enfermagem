@@ -336,7 +336,7 @@ function LoginScreen({
       color: "#475569",
       marginTop: 4
     }
-  }, "Acesso restrito a profissionais autorizados")), /*#__PURE__*/React.createElement("form", {
+  }, "Acesso restrito a profissionais autorizados"), React.createElement("div", { style: { fontSize: 12, color: "#CBD5E1", lineHeight: 1.5, marginTop: 10 } }, "Você está sem sessão: os dados só aparecem após o login. Telas vazias ou zeradas sem login não são dado real. Quem não edita vê, após entrar, a visualização pública somente leitura do último snapshot publicado.")), /*#__PURE__*/React.createElement("form", {
     onSubmit: doLogin,
     style: { padding: "24px", display: "flex", flexDirection: "column", gap: 14 }
   },
