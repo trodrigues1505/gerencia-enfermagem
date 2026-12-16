@@ -20,7 +20,7 @@ plus:[["path",{d:"M12 5v14M5 12h14"}]],
 activity:[["path",{d:"M22 12h-4l-3 9L9 3l-3 9H2"}]],
 bed:[["path",{d:"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"}],["path",{d:"M2 17h20M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"}]],
 chart:[["path",{d:"M3 3v18h18"}],["path",{d:"M8 17V9M13 17V5M18 17v-7"}]],
-home:[["path",{d:"m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}],["path",{d:"M9 22v-8h6v8"}]]
+share:[["circle",{cx:18,cy:5,r:3}],["circle",{cx:6,cy:12,r:3}],["circle",{cx:18,cy:19,r:3}],["path",{d:"m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"}]],truck:[["path",{d:"M1 8h13v8H1zM14 11h4l3 3v2h-7z"}],["circle",{cx:6,cy:18,r:2}],["circle",{cx:17,cy:18,r:2}]],list:[["path",{d:"M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"}]],download:[["path",{d:"M12 3v12m0 0 4-4m-4 4-4-4"}],["path",{d:"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"}]],home:[["path",{d:"m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}],["path",{d:"M9 22v-8h6v8"}]]
 };
 function PolIco(props){
   var nome=(props&&props.nome)||"inbox";
