@@ -1089,7 +1089,7 @@ function App() {
     return sortCol.dir === "asc" ? av.localeCompare(bv, "pt") : bv.localeCompare(av, "pt");
   }) : filtered;
 
-  // Selo do snapshot publicado. Limiar de dado velho: mais de 24h desde a publicação (só aviso visual, não bloqueia a leitura). Autor só aparece se vier no registro da publicação. const pubVelha = !!(lastPubAt && Date.now() - lastPubAt > 24 * 3600 * 1000); const seloPub = lastPub ? `Publicado em ${lastPub}` + (lastPubAutor ? ` por ${lastPubAutor}` : "") + (pubVelha ? " · ⚠ dado publicado há mais de 24h — pode estar desatualizado" : "") : "ainda não publicado"; // ===== Renderização =====
+  /* Selo do snapshot publicado. Limiar de dado velho: mais de 24h desde a publicação (só aviso visual, não bloqueia a leitura). Autor só aparece se vier no registro da publicação. */ const pubVelha = !!(lastPubAt && Date.now() - lastPubAt > 24 * 3600 * 1000); const seloPub = lastPub ? `Publicado em ${lastPub}` + (lastPubAutor ? ` por ${lastPubAutor}` : "") + (pubVelha ? " · ⚠ dado publicado há mais de 24h — pode estar desatualizado" : "") : "ainda não publicado"; // ===== Renderização =====
   if (bootAuth) return /*#__PURE__*/React.createElement("div", {
     style: { minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center", background:"#F1F5F9", color:"#94A3B8", fontSize:13 }
   }, "Carregando…");
