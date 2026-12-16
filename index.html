@@ -44,7 +44,7 @@
   // Qualquer mudança (index.html, sw.js, canon.js, manifest) é anunciada pelo
   // mesmo toast e aplicada pelo mesmo botão. F5 nunca é necessário.
   // ==========================================================================
-  var APP_VERSION = '2026.12.16-1';   // deve bater com version.json
+  var APP_VERSION = '2026.12.16-2';   // deve bater com version.json
 
   var pill  = document.getElementById('ge-version');
   var label = document.getElementById('ge-version-label');
@@ -138,7 +138,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }) /* updateViaCache none: a checagem de atualização busca o sw.js na rede, sem ficar presa no cache HTTP */.catch(function () {});
     });
   }
   // Verifica ao abrir, a cada 10 min e sempre que a aba volta ao foco.
