@@ -1111,7 +1111,7 @@ function App() {
   const NavBtn = ({ id, label }) => /*#__PURE__*/React.createElement("button", {
     onClick: () => setView(id),
     style: {
-      padding: "5px 14px",
+      padding: "8px 14px", minHeight: 40,
       borderRadius: 6,
       border: "none",
       fontSize: 12,
@@ -1129,9 +1129,9 @@ function App() {
     const [open, setOpen] = React.useState(false);
     const [pos, setPos] = React.useState({ top: 0, left: 0 });
     const btnRef = React.useRef(null);
-    const SUB = [["lista","📄 Lista"],["calendario","📅 Calendário"],["timeline","⏱ Linha do Tempo"]];
+    const SUB = [["lista","Lista"],["calendario","Calendário"],["timeline","Linha do Tempo"]];
     const isSubView = SUB.some(s => s[0] === view);
-    const activeLabel = isSubView ? SUB.find(s => s[0] === view)[1] : "📋 Kanban";
+    const activeLabel = isSubView ? SUB.find(s => s[0] === view)[1] : "Kanban";
     function handleEnter() {
       if (btnRef.current) {
         const r = btnRef.current.getBoundingClientRect();
@@ -1154,7 +1154,7 @@ function App() {
           color: view==="kanban"||isSubView ? "#fff" : "#64748B",
           cursor:"pointer", display:"inline-flex", alignItems:"center", gap:4, fontFamily:"inherit"
         }
-      }, activeLabel, " ▾"),
+      }, React.createElement(PolIco, {nome: "clipboard", tamanho: 15, style: {marginRight: 6}}), activeLabel, " ▾"),
       open && ReactDOM.createPortal(
         /*#__PURE__*/React.createElement("div", {
           onMouseEnter: () => setOpen(true),
@@ -1193,7 +1193,7 @@ function App() {
           },
           onMouseEnter: e => e.currentTarget.style.background="#F8FAFC",
           onMouseLeave: e => e.currentTarget.style.background=view==="kanban"?"#F1F5F9":"transparent"
-        }, "📋 Kanban")
+        }, "Kanban")
       ), document.body)
     );
   }
@@ -1218,7 +1218,7 @@ function App() {
           )
         ),
         /*#__PURE__*/React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 6 } },
-          isAdmin && /*#__PURE__*/React.createElement("button", { onClick: () => setShowShare(true), style: { padding: "6px 12px", border: "none", borderRadius: 7, background: "#25D366", color: "#fff", cursor: "pointer", fontSize: 12, fontWeight: 700 } }, "📤 WhatsApp"),
+          isAdmin && /*#__PURE__*/React.createElement("button", { onClick: () => setShowShare(true), style: { padding: "6px 12px", border: "none", borderRadius: 7, background: "#25D366", color: "#fff", cursor: "pointer", fontSize: 12, fontWeight: 700 } }, React.createElement(PolIco, {nome: "share", tamanho: 15, style: {marginRight: 6}}), "WhatsApp"),
           isAdmin && /*#__PURE__*/React.createElement("button", { onClick: () => setShowPub(true), style: { padding: "6px 14px", border: "none", borderRadius: 7, background: "#16A34A", color: "#fff", cursor: "pointer", fontSize: 12, fontWeight: 700 } }, "↑ Publicar"),
           newComAlerts.length > 0 && /*#__PURE__*/React.createElement("button", {
             onClick: () => setShowComPanel(true),
@@ -1273,14 +1273,14 @@ function App() {
       /* Barra de navegação e filtros */
       /*#__PURE__*/React.createElement("div", { className: "ge-nav-bar", style: { display: "flex", gap: 8, marginBottom: 14, alignItems: "center", flexWrap: "nowrap", paddingBottom: 4, overflowX: "auto", WebkitOverflowScrolling: "touch" } },
         /*#__PURE__*/React.createElement("div", { className: "ge-nav-inner", style: { background: "#fff", border: "1px solid #E2E8F0", borderRadius: 8, padding: "2px", display: "flex", gap: 1, flexShrink: 0, minWidth: "max-content" } },
-          /*#__PURE__*/React.createElement(NavBtn, { id: "dashboard", label: "📊 Dashboard" }),
+          /*#__PURE__*/React.createElement(NavBtn, { id: "dashboard", label: [React.createElement(PolIco, {key: "i", nome: "chart", tamanho: 15, style: {marginRight: 6}}), "Dashboard"] }),
           /*#__PURE__*/React.createElement(KanbanDropdown, { view: view, setView: setView }),
-          /*#__PURE__*/React.createElement("a", { href: "remocao.html", style: { padding: "5px 14px", borderRadius: 6, border: "none", fontSize: 12, fontWeight: 400, background: "transparent", color: "#64748B", cursor: "pointer", textDecoration: "none", display: "inline-flex", alignItems: "center" , flexShrink: 0, whiteSpace: "nowrap" } }, "🚑 Remoção"),
-          podeLivro && /*#__PURE__*/React.createElement("div", { className: "livro-btn", style: { flexShrink: 0 } }, /*#__PURE__*/React.createElement("button", { onClick: () => setShowLivro(true), style: { padding: "5px 14px", borderRadius: 6, border: "none", fontSize: 12, fontWeight: 400, background: "transparent", color: "#64748B", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5 } }, "📒 Livro de Saída"), pendentesCount > 0 && /*#__PURE__*/React.createElement("span", { className: "livro-badge" }, pendentesCount)),
-          /*#__PURE__*/React.createElement("div", { className: "livro-btn", style: { flexShrink: 0 } }, /*#__PURE__*/React.createElement("button", { onClick: () => setShowAcoes(true), title: "Tarefas de enfermagem persistentes entre turnos", style: { padding: "5px 14px", borderRadius: 6, border: "none", fontSize: 12, fontWeight: 400, background: "transparent", color: "#64748B", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5 } }, "\u2705 A\xE7\xF5es")),
+          /*#__PURE__*/React.createElement("a", { href: "remocao.html", style: { padding: "8px 14px", minHeight: 40, borderRadius: 6, border: "none", fontSize: 12, fontWeight: 400, background: "transparent", color: "#64748B", cursor: "pointer", textDecoration: "none", display: "inline-flex", alignItems: "center" , flexShrink: 0, whiteSpace: "nowrap" } }, React.createElement(PolIco, {nome: "truck", tamanho: 15, style: {marginRight: 6}}), "Remoção"),
+          podeLivro && /*#__PURE__*/React.createElement("div", { className: "livro-btn", style: { flexShrink: 0 } }, /*#__PURE__*/React.createElement("button", { onClick: () => setShowLivro(true), style: { padding: "8px 14px", minHeight: 40, borderRadius: 6, border: "none", fontSize: 12, fontWeight: 400, background: "transparent", color: "#64748B", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5 } }, "📒 Livro de Saída"), pendentesCount > 0 && /*#__PURE__*/React.createElement("span", { className: "livro-badge" }, pendentesCount)),
+          /*#__PURE__*/React.createElement("div", { className: "livro-btn", style: { flexShrink: 0 } }, /*#__PURE__*/React.createElement("button", { onClick: () => setShowAcoes(true), title: "Tarefas de enfermagem persistentes entre turnos", style: { padding: "8px 14px", minHeight: 40, borderRadius: 6, border: "none", fontSize: 12, fontWeight: 400, background: "transparent", color: "#64748B", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5 } }, "\u2705 A\xE7\xF5es")),
           isAdmin && /*#__PURE__*/React.createElement(NavBtn, { id: "usuarios", label: "\u{1F465} Profissionais" }),
-          isAdmin && /*#__PURE__*/React.createElement(NavBtn, { id: "historico", label: "📜 Histórico" }),
-          isAdmin && /*#__PURE__*/React.createElement(NavBtn, { id: "publicacoes", label: "📰 Publicações" })
+          isAdmin && /*#__PURE__*/React.createElement(NavBtn, { id: "historico", label: [React.createElement(PolIco, {key: "i", nome: "clock", tamanho: 15, style: {marginRight: 6}}), "Histórico"] }),
+          isAdmin && /*#__PURE__*/React.createElement(NavBtn, { id: "publicacoes", label: [React.createElement(PolIco, {key: "i", nome: "file", tamanho: 15, style: {marginRight: 6}}), "Publicações"] })
         ),
         /*#__PURE__*/React.createElement("input", {
           placeholder: view === "usuarios" ? "Buscar profissional…" : "Buscar…",
@@ -1299,7 +1299,7 @@ function App() {
         isAdmin && view === "kanban" && /*#__PURE__*/React.createElement("button", {
           onClick: () => setSortByPriority(p => !p),
           style: { padding: "5px 12px", border: `1px solid ${sortByPriority ? "#3B82F6" : "#E2E8F0"}`, borderRadius: 7, background: sortByPriority ? "#EFF6FF" : "#fff", color: sortByPriority ? "#1D4ED8" : "#64748B", cursor: "pointer", fontSize: 12, fontWeight: sortByPriority ? 700 : 400, transition: "all .15s" }
-        }, sortByPriority ? "🔢 Prioridade ✓" : "🔢 Prioridade"),
+        }, sortByPriority ? "🔢 Prioridade ✓" : React.createElement(PolIco, {nome: "list", tamanho: 15, style: {marginRight: 6}}), "Prioridade"),
         isAdmin && view === "kanban" && (showNewCol ?
           /*#__PURE__*/React.createElement("div", { style: { display: "flex", gap: 6, alignItems: "center" } },
             /*#__PURE__*/React.createElement("input", {
