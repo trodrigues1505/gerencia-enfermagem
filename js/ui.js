@@ -24,7 +24,7 @@ function Btn({
   variant = "primary",
   style: ex = {},
   disabled = false,
-  type = "button"
+  type = "button", className, title, ...rest
 }) {
   const v = {
     primary: {
@@ -53,12 +53,12 @@ function Btn({
       border: "none"
     }
   };
-  return /*#__PURE__*/React.createElement("button", {
+  return /*#__PURE__*/React.createElement("button", { ...rest, className: className, title: title,
     type: type,
     onClick: onClick,
     disabled: disabled,
     style: {
-      padding: "7px 16px",
+      padding: "8px 14px", minHeight: 40, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6, whiteSpace: "nowrap", flexShrink: 0, fontFamily: "inherit", boxSizing: "border-box",
       borderRadius: 8,
       fontSize: 13,
       fontWeight: 600,
