@@ -1605,7 +1605,7 @@ function DashPermanece({ tempos, C, geral }) {
     geral && geral.n > 0 && h("div", { className: "dsh-hero" },
       h("div", { className: "dsh-hero__num" },
         h("div", { className: "dsh-big dsh-num", style: { color: COR_SIM } }, h(DashNum, { valor: Math.round(geral.pct), sufixo: "%" })),
-        h("div", { className: "dsh-sub" }, `permaneceram (${geral.sim} de ${geral.n} linhas)`)),
+        h("div", { className: "dsh-sub" }, `permaneceram (${geral.sim} de ${geral.n - geral.semInfo} com registro)`)),
       h("div", { className: "dsh-hero__bar" },
         h(DashEmpilhada, { alto: "lg", segs: [
           { id: "sim", rot: "Permaneceu", valor: geral.sim, cor: COR_SIM },
@@ -1626,8 +1626,8 @@ function DashPermanece({ tempos, C, geral }) {
             h("div", { className: "dsh-pair" },
               mini("Fora · permaneceu", g.mSim, "#2DD4BF"), mini("Fora · voltou", g.mNao, "#94A3B8"))),
           h("div", { style: { textAlign: "right", alignSelf: "start" } },
-            h("div", { className: "dsh-pct dsh-num", style: { color: COR_SIM } }, g.n ? Math.round(g.sim / g.n * 100) + "%" : "—"),
-            h("div", { className: "dsh-sub" }, `${g.sim} de ${g.n}`))))),
+            h("div", { className: "dsh-pct dsh-num", style: { color: COR_SIM } }, (g.sim + g.nao) ? Math.round(g.sim / (g.sim + g.nao) * 100) + "%" : "—"),
+            h("div", { className: "dsh-sub" }, `${g.sim} de ${g.sim + g.nao} com registro`))))),
       nTotalCat > 15 && h("div", { className: "dsh-nota", style: { marginTop: 8 } }, `Mostrando as 15 maiores de ${nTotalCat} categorias.`)),
     lista.length > 0 && h(DashLegenda, { itens: [
       [rotDim, "Os botões de cima escolhem como agrupar as remoções. Cada linha é uma categoria do grupo escolhido."],
@@ -1644,8 +1644,8 @@ function DashAguardando({ cards, cfg, hojeIso, onAbrirCard, aoVivo, aberto, onTo
   const a = dashAguardando(cards, agora, cfg, hojeIso);
   const GRAVS = [["emergencia", "Vermelho", "#EF4444"], ["urgencia", "Amarelo", "#EAB308"], ["menor_gravidade", "Verde", "#22C55E"], ["agendamento", "Cinza", "#94A3B8"], ["", "Sem prioridade", "#CBD5E1"]];
   const conta = k => a.itens.filter(i => (k === "" ? !GRAVS.slice(0, 4).some(g => g[0] === i.c.grav) : i.c.grav === k)).length;
-  const soVerm = filtro === "vermelhos";
-  const ordenados = [...a.itens].filter(i => !soVerm || i.vermelho).sort((x, y) => (y.min === null ? -1 : y.min) - (x.min === null ? -1 : x.min));
+  const [buscaAg, setBuscaAg] = useState(""); const soVerm = filtro === "vermelhos";
+  const termoAg = buscaAg.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); const textoAg = i => [i.c.nome, i.c.setor, i.c.rec, i.c.hosp, i.c.hd, i.c.ficha_cross, i.c.grav, DASH_COLUNAS_AGUARDANDO[i.c.col_id]].join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); const ordenados = [...a.itens].filter(i => (!soVerm || i.vermelho) && (!termoAg || textoAg(i).includes(termoAg))).sort((x, y) => (y.min === null ? -1 : y.min) - (x.min === null ? -1 : x.min));
   const maior = a.itens.reduce((m, i) => (i.min !== null && i.min > m ? i.min : m), 0);
   const gravRot = k => (GRAVS.find(g => g[0] === (GRAVS.slice(0, 4).some(x => x[0] === k) ? k : "")) || GRAVS[4]);
   const nPend = a.itens.filter(i => i.c.col_id === "pendente").length, nAc = a.itens.length - nPend;
@@ -1674,22 +1674,22 @@ function DashAguardando({ cards, cfg, hojeIso, onAbrirCard, aoVivo, aberto, onTo
         aberto && h("div", { className: "dsh-seg dsh-seg--sm", role: "group", "aria-label": "Filtro da lista" },
           [["todos", `Todos (${a.itens.length})`], ["vermelhos", `Só vermelhos (${a.itens.filter(i => i.vermelho).length})`]].map(([f, rot]) =>
             h("button", { key: f, type: "button", "aria-pressed": (filtro || "todos") === f, onClick: () => onFiltro(f) }, rot)))),
-      aberto && ordenados.length === 0 && h(DashVazio, { ok: true }, "Nenhum vermelho aguardando."),
+      aberto && h("input", { type: "search", className: "dsh-in", style: { margin: "0 0 8px", width: "min(360px,100%)" }, placeholder: "Buscar na fila por nome, setor, destino…", "aria-label": "Buscar na fila de aguardando", value: buscaAg, onChange: e => setBuscaAg(e.target.value) }), aberto && buscaAg.trim() && h("div", { className: "dsh-sub", style: { marginBottom: 8 } }, `${ordenados.length} de ${a.itens.length} na fila para “${buscaAg.trim()}”`), aberto && ordenados.length === 0 && h(DashVazio, { ok: true }, buscaAg.trim() ? "Nenhum paciente na fila com esse texto." : "Nenhum vermelho aguardando."),
       aberto && ordenados.length > 0 && h("div", { style: { marginTop: 8 } },
-        ordenados.slice(0, 10).map(i => {
+        ordenados.slice(0, buscaAg.trim() ? ordenados.length : 10).map(i => {
           const [, grot, gcor] = gravRot(i.c.grav);
           const estouro = (a.limEspera !== null && i.min !== null && i.min > a.limEspera) || (i.vermelho && a.limVerm !== null && i.min !== null && i.min > a.limVerm);
           return h("div", { key: i.c.id, className: "dsh-ag__row" },
             h("span", { className: "dsh-dot", style: { background: gcor } }),
             h("div", { style: { minWidth: 0 } },
               h("div", { className: "dsh-ag__n" }, i.c.nome || "(sem nome)"),
-              h("div", { className: "dsh-sub" }, DASH_COLUNAS_AGUARDANDO[i.c.col_id] + " · " + grot)),
+              h("div", { className: "dsh-sub" }, DASH_COLUNAS_AGUARDANDO[i.c.col_id] + " · " + grot + " · " + (i.min === null ? "sem horário de início" : i.min > 60 ? "espera acima de 60 min" : i.min > 30 ? "espera de 31 a 60 min" : "espera até 30 min"))),
             h("div", { className: "dsh-track" }, h("i", { style: { width: entrou && i.min !== null && maior ? i.min / maior * 100 + "%" : "0%", background: estouro ? "#DC2626" : "#94A3B8" } })),
             h("div", { style: { display: "flex", alignItems: "center", gap: 10, justifyContent: "flex-end" } },
               h("span", { className: "dsh-ag__t dsh-num", style: { color: estouro ? "var(--bad)" : "var(--ink2)" } }, i.min === null ? "sem horário" : fmtMin(i.min)),
               onAbrirCard && h("button", { type: "button", className: "dsh-btn dsh-btn--sm", onClick: () => onAbrirCard(i.c.id) }, "abrir card")));
         })),
-      aberto && ordenados.length > 10 && h("div", { className: "dsh-nota", style: { marginTop: 8 } }, `Mostrando os 10 que esperam há mais tempo, de ${ordenados.length}.`)));
+      aberto && !buscaAg.trim() && ordenados.length > 10 && h("div", { className: "dsh-nota", style: { marginTop: 8 } }, `Mostrando os 10 que esperam há mais tempo, de ${ordenados.length}.`)));
 }
 
 /* ─── Cumprimento da meta de tempo por gravidade ─────────────────────────────── */
@@ -2094,7 +2094,7 @@ const DASH_SECOES = [
 const DASH_SECAO_DO_BLOCO = {
   "bloco-alertas": "sec-agora", "bloco-aguardando": "sec-agora", "bloco-fila": "sec-agora",
   "bloco-tempos": "sec-atrasos", "bloco-sla": "sec-atrasos", "bloco-motivos": "sec-atrasos",
-  "bloco-frota": "sec-capacidade",
+  "bloco-frota": "sec-capacidade", "bloco-volume": "sec-capacidade", "bloco-planilha": "sec-analise",
   "bloco-reinsercao": "sec-problemas", "bloco-saneamento": "sec-problemas",
   "bloco-destinos": "sec-analise", "bloco-permanece": "sec-analise", "bloco-desfecho": "sec-analise",
   "bloco-excecoes": "sec-excecoes"
@@ -2883,7 +2883,7 @@ function Dashboard({ cards, cols, dashMode, setDashMode, isAdmin, lastPub, curre
     const n = dados.length;
     const sim = dados.filter(r => r.permaneceu === true).length;
     const semInfo = dados.filter(r => r.permaneceu !== true && r.permaneceu !== false).length;
-    return { n, sim, semInfo, pct: n ? sim / n * 100 : 0 };
+    const informados = n - semInfo; return { n, sim, semInfo, informados, pct: informados ? sim / informados * 100 : 0 }; // denominador: só linhas com registro (sem registro não conta como Sim nem como Não)
   }, [dados]);
 
   /* ── Tempos remoção a remoção: a MESMA conta estrita de "Tempos do caminho" (sem supor dia nem horário) ── */
@@ -3139,14 +3139,14 @@ function Dashboard({ cards, cols, dashMode, setDashMode, isAdmin, lastPub, curre
 
     /* ══ Resumo do período: os quatro números que respondem "como estamos?" ══ */
     h("div", { className: "dsh-grid dsh-g4 dsh-grid--tight dsh-resumo-grid", style: { marginBottom: 8 } },
-      h(DashKpi, { label: "Remoções no período", valor: tipos.total, sub: `${tipos.cross} CROSS · ${tipos.outras} outras`,
+      h(DashKpi, { onClick: () => irParaBloco("bloco-planilha"), label: "Remoções no período", valor: tipos.total, sub: `${tipos.cross} CROSS · ${tipos.outras} outras`,
         tooltip: "Todas as linhas da planilha no período escolhido (remoções CROSS + outras remoções)." }),
-      h(DashKpi, { label: "Saídas de ambulância", valor: totaisGraf.saidas, cor: "#2563EB", sub: porDia ? `${porDia} por dia` : "no período",
+      h(DashKpi, { onClick: () => irParaBloco("bloco-volume"), label: "Saídas de ambulância", valor: totaisGraf.saidas, cor: "#2563EB", sub: porDia ? `${porDia} por dia` : "no período",
         tooltip: "Quantas vezes a ambulância saiu da Santa Casa no período (qualquer linha, CROSS ou outras, com data e horário de saída)." }),
-      h(DashKpi, { label: "Dentro da meta", valor: slaAval ? Math.round(slaDentro / slaAval * 100) + "%" : "—", cor: slaAval ? "#15803D" : "#94A3B8",
+      h(DashKpi, { onClick: () => irParaBloco("bloco-sla"), label: "Dentro da meta", valor: slaAval ? Math.round(slaDentro / slaAval * 100) + "%" : "—", cor: slaAval ? "#15803D" : "#94A3B8",
         sub: slaAval ? `${slaDentro} de ${slaAval} remoções avaliadas` : "sem meta cadastrada ou sem remoções medidas",
         tooltip: "Das remoções que têm gravidade e os dois horários, quantas saíram no tempo da meta cadastrada em Configurações para a gravidade delas." }),
-      h(DashKpi, { label: "Tempo total (mediana)", valor: fmtMin(tempoTotal.mediana), cor: "#0F766E",
+      h(DashKpi, { onClick: () => irParaBloco("bloco-tempos"), label: "Tempo total (mediana)", valor: fmtMin(tempoTotal.mediana), cor: "#0F766E",
         sub: tempoTotal.n ? `solicitação → retorno · ${tempoTotal.n} remoç${tempoTotal.n !== 1 ? "ões" : "ão"}` : "nenhuma remoção com todos os momentos",
         tooltip: "Da solicitação à CROSS até a ambulância voltar, remoção por remoção, só nas que têm todos os horários preenchidos." })),
     periodoTxt && h("div", { className: "dsh-resumo dash-no-print", style: { marginBottom: 16 } }, `${periodo === "tudo" ? "Todos os registros" : "Período"}: ${periodoTxt}${atualizando ? " · atualizando…" : ""}`),
