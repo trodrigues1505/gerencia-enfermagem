@@ -61,6 +61,14 @@ function App() {
   const [pendentesCount, setPendentesCount] = useState(0);
   const [bannerOpen, setBannerOpen] = useState(false); const [showMais, setShowMais] = useState(null); const [showAjuda, setShowAjuda] = useState(false); const [legendaAberta, setLegendaAberta] = useState(false);
   const [showAcoes, setShowAcoes] = useState(false);
+  const [showVenda, setShowVenda] = useState(false); const [vendaAba, setVendaAba] = useState("visao");
+  const [showTV, setShowTV] = useState(false); const [showResumo, setShowResumo] = useState(false);
+  useEffect(() => {
+    if (!currentUser || !window.VendaGE) return;
+    const chave = "ge_acesso_auditado_" + currentUser.id;
+    try { if (sessionStorage.getItem(chave)) return; sessionStorage.setItem(chave, "1"); } catch (e) {}
+    VendaGE.auditar("acesso_app", "Acesso ao aplicativo registrado (sem dado de paciente).", currentUser.nome);
+  }, [currentUser]);
   const dragId = useRef(null);
   const dragOverCol = useRef(null);
   const dragColId = useRef(null);
@@ -1095,6 +1103,7 @@ function App() {
   }, "Carregando…");
 
   if (!currentUser) return /*#__PURE__*/React.createElement(React.Fragment, null,
+    window.VendaGE && React.createElement(VendaGE.DemoBanner, null),
     /*#__PURE__*/React.createElement(LoginScreen, { onLogin: handleLogin, showT: showT }),
     /*#__PURE__*/React.createElement(Toast, { toast: toast })
   );
@@ -1231,6 +1240,8 @@ function App() {
         )
       )
     ),
+    window.VendaGE && React.createElement(VendaGE.DemoBanner, null),
+    window.VendaGE && React.createElement(VendaGE.BackupManager, { isAdmin: isAdmin, quem: currentUser.nome, showT: showT, onAbrir: () => { setVendaAba("backup"); setShowVenda(true); } }),
     /* Banner edição / visualização */
     isAdmin && /*#__PURE__*/React.createElement("div", {
       style: { background: "#FFFBEB", borderBottom: "1px solid #FDE68A" }
@@ -1274,6 +1285,7 @@ function App() {
       /*#__PURE__*/React.createElement("div", { className: "ge-nav-bar", style: { display: "flex", gap: 8, marginBottom: 14, alignItems: "center", flexWrap: "nowrap", paddingBottom: 4, overflowX: "auto", WebkitOverflowScrolling: "touch" } },
         /*#__PURE__*/React.createElement("div", { className: "ge-nav-inner", style: { background: "#fff", border: "1px solid #E2E8F0", borderRadius: 8, padding: "2px", display: "flex", gap: 1, flexShrink: 0, minWidth: "max-content" } },
           /*#__PURE__*/React.createElement(NavBtn, { id: "dashboard", label: [React.createElement(PolIco, {key: "i", nome: "chart", tamanho: 15, style: {marginRight: 6}}), "Dashboard"] }),
+          /*#__PURE__*/React.createElement(NavBtn, { id: "diretoria", label: "Diretoria" }),
           /*#__PURE__*/React.createElement(KanbanDropdown, { view: view, setView: setView }),
           /*#__PURE__*/React.createElement("a", { href: "remocao.html", className: "ge-nav-item", style: { padding: "8px 14px", minHeight: 40, borderRadius: 6, border: "none", fontSize: 12, fontWeight: 400, background: "transparent", color: "#64748B", cursor: "pointer", textDecoration: "none", display: "inline-flex", alignItems: "center" , flexShrink: 0, whiteSpace: "nowrap" } }, React.createElement(PolIco, {nome: "truck", tamanho: 15, style: {marginRight: 6}}), "Remoção"),
           podeLivro && /*#__PURE__*/React.createElement("div", { className: "livro-btn", style: { flexShrink: 0 } }, /*#__PURE__*/React.createElement("button", { onClick: () => setShowLivro(true), style: { padding: "8px 14px", minHeight: 40, borderRadius: 6, border: "none", fontSize: 12, fontWeight: 400, background: "transparent", color: "#64748B", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5 } }, React.createElement(PolIco, {nome: "book", tamanho: 15, style: {marginRight: 6}}), "Livro de Saída"), pendentesCount > 0 && /*#__PURE__*/React.createElement("span", { className: "livro-badge" }, pendentesCount)),
@@ -1314,11 +1326,12 @@ function App() {
           ) :
           null
         ),
-        (view === "kanban" || view === "lista" || view === "usuarios") && (search || fGrav !== "all" || sortByPriority || sortCol) && /*#__PURE__*/React.createElement(Btn, { variant: "ghost", onClick: () => { setSearch(""); setFGrav("all"); setSortByPriority(false); setSortCol(null); }, style: { fontSize: 12 } }, React.createElement(PolIco, {nome: "x", tamanho: 15}), "Limpar filtros"), isAdmin && /*#__PURE__*/React.createElement(Btn, { variant: "ghost", "aria-haspopup": "menu", "aria-expanded": !!showMais, "aria-label": "Mais ações: nova coluna, exportar e WhatsApp", title: "Mais ações", onClick: e => { const r = e.currentTarget.getBoundingClientRect(); setShowMais(p => p ? null : { top: r.bottom + 6, left: Math.max(8, Math.min(r.left, window.innerWidth - 278)) }); }, style: { fontSize: 12 } }, React.createElement(PolIco, {nome: "ellipsis", tamanho: 18}), "Mais"), showMais && ReactDOM.createPortal(React.createElement("div", { style: { position: "fixed", inset: 0, zIndex: 9998 }, onClick: () => setShowMais(null) }, React.createElement("div", { role: "menu", "aria-label": "Mais ações", onClick: e => e.stopPropagation(), onKeyDown: e => { if (e.key === "Escape") setShowMais(null); }, style: { position: "fixed", top: showMais.top, left: showMais.left, minWidth: 270, background: "#fff", border: "1px solid #E2E8F0", borderRadius: 12, boxShadow: "0 16px 40px rgba(15,23,42,.18)", padding: 6, zIndex: 9999 } }, React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", autoFocus: true, onClick: () => { setShowMais(null); setView("kanban"); setShowNewCol(true); setTimeout(() => { if (newColRef.current) newColRef.current.focus(); }, 80); } }, React.createElement(PolIco, {nome: "columns", tamanho: 16}), "Nova coluna"), React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", onClick: () => { setShowMais(null); setShowShare(true); } }, React.createElement(PolIco, {nome: "download", tamanho: 16}), "Exportar (PNG, PDF, Excel)"), React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", onClick: () => { setShowMais(null); setShowShare(true); } }, React.createElement(PolIco, {nome: "share", tamanho: 16}), "Compartilhar no WhatsApp"))), document.body), /*#__PURE__*/React.createElement(Btn, { variant: "ghost", "aria-label": "Ajuda de atalhos de teclado", title: "Atalhos de teclado (?) ", onClick: () => setShowAjuda(true), style: { fontSize: 12 } }, React.createElement(PolIco, {nome: "help", tamanho: 16}), "? Atalhos"), isAdmin && view !== "usuarios" && /*#__PURE__*/React.createElement(Btn, { className: "ge-paciente", onClick: () => newCard(), style: { marginLeft: "auto", fontSize: 12, padding: "6px 16px" } }, "+ Paciente")
+        (view === "kanban" || view === "lista" || view === "usuarios") && (search || fGrav !== "all" || sortByPriority || sortCol) && /*#__PURE__*/React.createElement(Btn, { variant: "ghost", onClick: () => { setSearch(""); setFGrav("all"); setSortByPriority(false); setSortCol(null); }, style: { fontSize: 12 } }, React.createElement(PolIco, {nome: "x", tamanho: 15}), "Limpar filtros"), isAdmin && /*#__PURE__*/React.createElement(Btn, { variant: "ghost", "aria-haspopup": "menu", "aria-expanded": !!showMais, "aria-label": "Mais ações: nova coluna, exportar e WhatsApp", title: "Mais ações", onClick: e => { const r = e.currentTarget.getBoundingClientRect(); setShowMais(p => p ? null : { top: r.bottom + 6, left: Math.max(8, Math.min(r.left, window.innerWidth - 278)) }); }, style: { fontSize: 12 } }, React.createElement(PolIco, {nome: "ellipsis", tamanho: 18}), "Mais"), showMais && ReactDOM.createPortal(React.createElement("div", { style: { position: "fixed", inset: 0, zIndex: 9998 }, onClick: () => setShowMais(null) }, React.createElement("div", { role: "menu", "aria-label": "Mais ações", onClick: e => e.stopPropagation(), onKeyDown: e => { if (e.key === "Escape") setShowMais(null); }, style: { position: "fixed", top: showMais.top, left: showMais.left, minWidth: 270, background: "#fff", border: "1px solid #E2E8F0", borderRadius: 12, boxShadow: "0 16px 40px rgba(15,23,42,.18)", padding: 6, zIndex: 9999 } }, React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", autoFocus: true, onClick: () => { setShowMais(null); setView("kanban"); setShowNewCol(true); setTimeout(() => { if (newColRef.current) newColRef.current.focus(); }, 80); } }, React.createElement(PolIco, {nome: "columns", tamanho: 16}), "Nova coluna"), React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", onClick: () => { setShowMais(null); setShowShare(true); } }, React.createElement(PolIco, {nome: "download", tamanho: 16}), "Exportar (PNG, PDF, Excel)"), React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", onClick: () => { setShowMais(null); setShowShare(true); } }, React.createElement(PolIco, {nome: "share", tamanho: 16}), "Compartilhar no WhatsApp"), React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", onClick: () => { setShowMais(null); setVendaAba("visao"); setShowVenda(true); } }, React.createElement(PolIco, {nome: "check", tamanho: 16}), "Central de venda e confiança"), React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", onClick: () => { setShowMais(null); setShowResumo(true); } }, React.createElement(PolIco, {nome: "chart", tamanho: 16}), "Resumo executivo"), React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", onClick: () => { setShowMais(null); setShowTV(true); } }, React.createElement(PolIco, {nome: "eye", tamanho: 16}), "Modo TV sem nomes"), React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", onClick: () => { setShowMais(null); setVendaAba("backup"); setShowVenda(true); } }, React.createElement(PolIco, {nome: "download", tamanho: 16}), "Backup e validação"), React.createElement("button", { type: "button", role: "menuitem", className: "ge-mais-item", onClick: () => { setShowMais(null); setVendaAba("privacidade"); setShowVenda(true); } }, React.createElement(PolIco, {nome: "lock", tamanho: 16}), "Privacidade e LGPD"))), document.body), /*#__PURE__*/React.createElement(Btn, { variant: "ghost", "aria-label": "Ajuda de atalhos de teclado", title: "Atalhos de teclado (?) ", onClick: () => setShowAjuda(true), style: { fontSize: 12 } }, React.createElement(PolIco, {nome: "help", tamanho: 16}), "? Atalhos"), isAdmin && (view === "kanban" || view === "lista") && /*#__PURE__*/React.createElement(Btn, { className: "ge-paciente", onClick: () => newCard(), style: { marginLeft: "auto", fontSize: 12, padding: "6px 16px" } }, "+ Paciente")
       ),
 
       loading && /*#__PURE__*/React.createElement("div", { style: { textAlign: "center", padding: 48, color: "#52657A", fontSize: 14 } }, "Carregando dados…"),
 
+      !loading && view === "diretoria" && window.VendaGE && React.createElement("div", { id: "view-content" }, React.createElement(VendaGE.DiretoriaView, { cards: displayCards, cols: displayCols, selo: seloPub, onResumo: () => setShowResumo(true), onTV: () => setShowTV(true), onPrivacidade: () => { setVendaAba("privacidade"); setShowVenda(true); } })),
       !loading && view === "dashboard" && /*#__PURE__*/React.createElement("div", { id: "view-content" },
         /*#__PURE__*/React.createElement(Dashboard, { cards: (isAdmin && cardsPainel) ? cardsPainel : displayCards, showT: showT, cols: displayCols, dashMode: dashMode, setDashMode: setDashMode, isAdmin: isAdmin, lastPub: lastPub, currentUser: currentUser, userNome: (currentUser && (currentUser.nome || currentUser.email)) || "", discrepancias: discrepancias,
           onAbrirCard: (id) => { const card = cards.find(c => c.id === id); if (card) { setView("kanban"); setSelected(card); } },
@@ -1517,9 +1530,13 @@ function App() {
       exportPNG: exportPNG,
       generatePDF: generatePDF,
       exportExcel: exportExcel,
-      currentView: view
+      currentView: view,
+      quem: currentUser.nome
     }),
     showSettings && /*#__PURE__*/React.createElement(SettingsModal, { settings: settings, onClose: () => setShowSettings(false), onSave: saveSettings }),
+    showVenda && window.VendaGE && React.createElement(VendaGE.CentralVenda, { abaInicial: vendaAba, cards: displayCards, cols: displayCols, currentUser: currentUser, userId: userId, quem: currentUser.nome, isAdmin: isAdmin, onClose: () => setShowVenda(false), onAcoes: () => { setShowVenda(false); setShowAcoes(true); }, onResumo: () => { setShowVenda(false); setShowResumo(true); }, onTV: () => { setShowVenda(false); setShowTV(true); }, onDiretoria: () => { setShowVenda(false); setView("diretoria"); } }),
+    showTV && window.VendaGE && React.createElement(VendaGE.ModoTV, { cards: displayCards, cols: displayCols, isAdmin: isAdmin, selo: seloPub, quem: currentUser.nome, onClose: () => setShowTV(false) }),
+    showResumo && window.VendaGE && React.createElement(VendaGE.ResumoExecutivo, { cards: displayCards, cols: displayCols, selo: seloPub, quem: currentUser.nome, onClose: () => setShowResumo(false) }),
     pendingMove && /*#__PURE__*/React.createElement(AceiteModal, {
       card: pendingMove.card,
       onConfirm: async aceite => {
