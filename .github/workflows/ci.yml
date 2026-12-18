@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  sintaxe-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Sintaxe JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in canon.js sw.js js/*.js; do
+            node --check "$f"
+          done
+      - name: Testes da leva venda/confiança
+        run: node tests/venda.test.js
+      - name: Smoke de arquivos e versão
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f index.html
+          test -f remocao.html
+          test -f css/venda.css
+          test -f js/venda.js
+          version="$(node -e "console.log(require('./version.json').version)")"
+          grep -q "APP_VERSION = '$version'" index.html
+          grep -q "APP_VERSION = '$version'" sw.js
+          grep -q "js/venda.js?v=$version" index.html
+          grep -q "css/venda.css?v=$version" index.html
+          ! grep -R "2026.12.16-10" index.html sw.js version.json
