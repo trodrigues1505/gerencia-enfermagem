@@ -1,0 +1,12 @@
+Copyright (c) 2026. Todos os direitos reservados.
+
+Este software e sua documentação são proprietários e confidenciais.
+Nenhuma parte pode ser copiada, modificada, distribuída, sublicenciada,
+vendida ou usada comercialmente sem autorização prévia e escrita do titular.
+
+Bibliotecas de terceiros incluídas em vendor/ permanecem sob suas respectivas
+licenças, identificadas em docs/DEPENDENCIAS.md e vendor/LEIA-ME.txt.
+
+Termos comerciais, suporte, implantação, treinamento e SLA, quando existirem,
+são definidos em contrato separado. Este arquivo não concede esses direitos
+nem promete níveis de serviço.

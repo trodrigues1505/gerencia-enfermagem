@@ -119,11 +119,17 @@ function ShareModal({
   exportPNG,
   generatePDF,
   exportExcel,
-  currentView
+  currentView,
+  quem
 }) {
-  const text = buildText(cards, cols, settings);
+  const [modo, setModo] = useState("agregado");
+  const detalhado = buildText(cards, cols, settings);
+  const agregado = window.VendaGE ? VendaGE.textoAgregado(cards, cols) : detalhado;
+  const text = modo === "agregado" ? agregado : detalhado;
+  function registrar(acao, resumo) { if (window.VendaGE) VendaGE.auditar(acao, resumo, quem); }
   function doShare() {
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    registrar(modo === "agregado" ? "whatsapp_agregado" : "whatsapp_detalhado", modo === "agregado" ? "WhatsApp agregado aberto (sem nomes)." : "WhatsApp detalhado aberto (contém nomes/dados de saúde).");
     navigator.clipboard.writeText(text).catch(() => {});
     showT("✅ WhatsApp aberto!");
     onClose();
@@ -143,7 +149,10 @@ function ShareModal({
       color: "#166534",
       lineHeight: 1.8
     }
-  }, /*#__PURE__*/React.createElement("strong", null, "Como funciona:"), /*#__PURE__*/React.createElement("br", null), "① WhatsApp Web abre com o texto já preenchido", /*#__PURE__*/React.createElement("br", null), "② Escolha o grupo na lista", /*#__PURE__*/React.createElement("br", null), "③ Clique em Enviar", settings?.app_url && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("br", null), "④ Link do app incluído automaticamente")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("strong", null, "Como funciona:"), /*#__PURE__*/React.createElement("br", null), "① WhatsApp Web abre com o texto já preenchido", /*#__PURE__*/React.createElement("br", null), "② Escolha o grupo na lista", /*#__PURE__*/React.createElement("br", null), "③ Clique em Enviar", settings?.app_url && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("br", null), "④ Link do app incluído automaticamente")), /*#__PURE__*/React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 10 } },
+    /*#__PURE__*/React.createElement(Btn, { variant: modo === "agregado" ? "primary" : "ghost", "aria-pressed": modo === "agregado", onClick: () => setModo("agregado"), style: { fontSize: 12, padding: "10px" } }, "Resumo agregado sem nomes"),
+    /*#__PURE__*/React.createElement(Btn, { variant: modo === "detalhado" ? "primary" : "ghost", "aria-pressed": modo === "detalhado", onClick: () => setModo("detalhado"), style: { fontSize: 12, padding: "10px" } }, "Detalhado com nomes")),
+  modo === "detalhado" && /*#__PURE__*/React.createElement("div", { role: "alert", style: { background: "#FEF2F2", border: "1px solid #FECACA", borderRadius: 10, padding: "11px 13px", marginBottom: 12, fontSize: 12.5, color: "#7F1D1D", lineHeight: 1.55 } }, "Atenção LGPD: este texto contém nomes e dados de saúde. Envie só para grupo autorizado e prefira o resumo agregado quando ele bastar. O compartilhamento fica registrado na auditoria."), /*#__PURE__*/React.createElement("div", {
     style: {
       background: "#F8FAFC",
       borderRadius: 8,
@@ -180,7 +189,7 @@ function ShareModal({
     variant: "ghost",
     onClick: () => {
       onClose();
-      setTimeout(() => exportPNG(currentView), 200);
+      registrar("exportacao_png", "PNG da tela atual solicitado."); setTimeout(() => exportPNG(currentView), 200);
     },
     style: {
       fontSize: 12,
@@ -191,7 +200,7 @@ function ShareModal({
     variant: "ghost",
     onClick: () => {
       onClose();
-      setTimeout(() => exportExcel(), 200);
+      registrar("exportacao_excel", "Excel solicitado."); setTimeout(() => exportExcel(), 200);
     },
     style: {
       fontSize: 12,
@@ -202,7 +211,7 @@ function ShareModal({
     variant: "ghost",
     onClick: () => {
       onClose();
-      setTimeout(() => generatePDF("text"), 200);
+      registrar("exportacao_pdf", "PDF formatado solicitado."); setTimeout(() => generatePDF("text"), 200);
     },
     style: {
       fontSize: 12,
@@ -213,7 +222,7 @@ function ShareModal({
     variant: "ghost",
     onClick: () => {
       onClose();
-      setTimeout(() => generatePDF("visual"), 200);
+      registrar("exportacao_pdf_visual", "PDF visual solicitado."); setTimeout(() => generatePDF("visual"), 200);
     },
     style: {
       fontSize: 12,
@@ -278,13 +287,13 @@ function SettingsModal({
     fieldKey: "admin_nome",
     value: form.admin_nome,
     onChange: upd,
-    placeholder: "Enf.ª Fabiana Faria de Figueiredo"
+    placeholder: "Nome da pessoa administradora"
   }), /*#__PURE__*/React.createElement(Field, {
     label: "COREN",
     fieldKey: "admin_coren",
     value: form.admin_coren,
     onChange: upd,
-    placeholder: "COREN-SP 299283"
+    placeholder: "Registro profissional"
   }), /*#__PURE__*/React.createElement(Field, {
     label: "WhatsApp",
     fieldKey: "admin_zap",

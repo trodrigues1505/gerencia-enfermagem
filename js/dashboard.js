@@ -1951,7 +1951,12 @@ function DashAlertas({ cards, cfg, hojeIso, sla, rein, qualidade, nCorrigir, emR
 
 /* ─── Registro de auditoria (dentro de Configurações): quem mudou o quê, quando, valor antes e depois ─── */
 const DASH_AUD_ROT = { config_registrar: "Configuração", config_excluir: "Configuração excluída", justificar_discrepancia: "Discrepância justificada",
-  remocao_justificar: "Remoção justificada", remocao_desjustificar: "Justificativa desfeita" };
+  remocao_justificar: "Remoção justificada", remocao_desjustificar: "Justificativa desfeita",
+  acesso_app: "Acesso", whatsapp_agregado: "WhatsApp agregado", whatsapp_detalhado: "WhatsApp detalhado",
+  exportacao_png: "Exportação PNG", exportacao_excel: "Exportação Excel", exportacao_pdf: "Exportação PDF",
+  exportacao_pdf_visual: "Exportação PDF visual", backup_gerado: "Backup", modo_tv_aberto: "Modo TV",
+  resumo_executivo_copiado: "Resumo executivo", resumo_executivo_impresso: "Resumo executivo",
+  tarefas_demo_criadas: "Tarefas demo" };
 function DashAuditoria() {
   const h = React.createElement;
   const [aberto, setAberto] = useState(false);
@@ -2107,6 +2112,8 @@ const DASH_SECAO_DO_BLOCO = {
    3) o Glossário (botão no topo), com todos os termos juntos.
    ═══════════════════════════════════════════════════════════════════════════════ */
 const DASH_GLOSSARIO = [
+  ["Média aritmética", "Soma dos tempos dividida pela quantidade de casos. Um caso extremo puxa a média; por isso o Dashboard usa mediana nos tempos. Na planilha, o chip Média espera é média aritmética das linhas filtradas com tempo_espera preenchido."],
+  ["n e denominador", "n é quantos casos entraram na conta. Denominador é a base da divisão. Percentual sem numerador e denominador não é comparável."],
   ["Mediana", "O tempo do meio. Se todas as remoções fossem colocadas em fila, da mais rápida para a mais demorada, a mediana é a que está no meio: metade levou menos que esse tempo e metade levou mais. É melhor que a média porque um caso muito demorado não estraga o resultado."],
   ["P95", "Quase o pior caso. De cada 100 remoções, 95 levaram esse tempo ou menos, e só 5 levaram mais. Mostra quanto a espera chega a durar nos dias ruins, sem contar os casos fora do comum. Só aparece com 20 remoções ou mais, porque com poucas o número não é confiável."],
   ["Maior", "A remoção mais demorada do período naquela etapa. Clique para ver qual foi, com o nome do paciente e o link para abrir a linha na planilha."],
@@ -3139,15 +3146,15 @@ function Dashboard({ cards, cols, dashMode, setDashMode, isAdmin, lastPub, curre
 
     /* ══ Resumo do período: os quatro números que respondem "como estamos?" ══ */
     h("div", { className: "dsh-grid dsh-g4 dsh-grid--tight dsh-resumo-grid", style: { marginBottom: 8 } },
-      h(DashKpi, { onClick: () => irParaBloco("bloco-planilha"), label: "Remoções no período", valor: tipos.total, sub: `${tipos.cross} CROSS · ${tipos.outras} outras`,
+      h(DashKpi, { onClick: () => irParaBloco("bloco-planilha"), label: "Remoções no período", valor: tipos.total, sub: `${tipos.cross} CROSS · ${tipos.outras} outras · n=${tipos.total} linhas`,
         tooltip: "Todas as linhas da planilha no período escolhido (remoções CROSS + outras remoções)." }),
-      h(DashKpi, { onClick: () => irParaBloco("bloco-volume"), label: "Saídas de ambulância", valor: totaisGraf.saidas, cor: "#2563EB", sub: porDia ? `${porDia} por dia` : "no período",
+      h(DashKpi, { onClick: () => irParaBloco("bloco-volume"), label: "Saídas de ambulância", valor: totaisGraf.saidas, cor: "#2563EB", sub: `${totaisGraf.saidas} de ${tipos.total} linhas` + (porDia ? ` · ${porDia} por dia` : ""),
         tooltip: "Quantas vezes a ambulância saiu da Santa Casa no período (qualquer linha, CROSS ou outras, com data e horário de saída)." }),
       h(DashKpi, { onClick: () => irParaBloco("bloco-sla"), label: "Dentro da meta", valor: slaAval ? Math.round(slaDentro / slaAval * 100) + "%" : "—", cor: slaAval ? "#15803D" : "#94A3B8",
         sub: slaAval ? `${slaDentro} de ${slaAval} remoções avaliadas` : "sem meta cadastrada ou sem remoções medidas",
         tooltip: "Das remoções que têm gravidade e os dois horários, quantas saíram no tempo da meta cadastrada em Configurações para a gravidade delas." }),
       h(DashKpi, { onClick: () => irParaBloco("bloco-tempos"), label: "Tempo total (mediana)", valor: fmtMin(tempoTotal.mediana), cor: "#0F766E",
-        sub: tempoTotal.n ? `solicitação → retorno · ${tempoTotal.n} remoç${tempoTotal.n !== 1 ? "ões" : "ão"}` : "nenhuma remoção com todos os momentos",
+        sub: tempoTotal.n ? `solicitação → retorno · n=${tempoTotal.n} de ${tipos.total} linhas` : "n=0 · nenhuma remoção com todos os momentos",
         tooltip: "Da solicitação à CROSS até a ambulância voltar, remoção por remoção, só nas que têm todos os horários preenchidos." })),
     periodoTxt && h("div", { className: "dsh-resumo dash-no-print", style: { marginBottom: 16 } }, `${periodo === "tudo" ? "Todos os registros" : "Período"}: ${periodoTxt}${atualizando ? " · atualizando…" : ""}`),
 

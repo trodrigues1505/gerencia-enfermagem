@@ -12,11 +12,11 @@
 //
 // A fonte de verdade da versão continua sendo o version.json. Este arquivo só precisa mudar quando a LÓGICA do
 // service worker mudar (por isso o nome do cache é fixo e não acompanha a versão do app).
-const APP_VERSION = '2026.12.16-10';   // só informativo (mensagem GET_VERSION); quem avisa de versão nova é o version.json
+const APP_VERSION = '2026.12.18-1';   // só informativo (mensagem GET_VERSION); quem avisa de versão nova é o version.json
 const CACHE = 'ge-app-v4'; 
 
 // Caminhos relativos ao escopo do SW — funcionam em qualquer subpasta.
-const ASSETS = ['./', './index.html', './manifest.json', './canon.js', './css/polimento.css', './js/polimento.js'];
+const ASSETS = ['./', './index.html', './manifest.json', './canon.js', './css/polimento.css', './css/venda.css', './js/polimento.js', './js/venda.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {

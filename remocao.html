@@ -2243,7 +2243,7 @@ function App(){
         <div className="csep"/>
         <div className="chip"><div className="cdot" style={{background:"#EF4444"}}/><span className="cl">Emergências</span><span className="cv" style={{color:"#EF4444"}}>{stats.verm}</span></div>
         <div className="csep"/>
-        <div className="chip"><span className="cl">⏱ Média espera</span><span className="cv" style={{color:"#7C3AED"}}>{stats.medStr}</span><span className="cl" style={{marginLeft:4}}>({stats.ct} reg.)</span></div>
+        <div className="chip" title="Média aritmética do tempo_espera das linhas filtradas com esse campo preenchido. Não é mediana."><span className="cl">⏱ Média aritmética de espera</span><span className="cv" style={{color:"#7C3AED"}}>{stats.medStr}</span><span className="cl" style={{marginLeft:4}}>(n={stats.ct} com tempo_espera)</span></div>
       </div>
 
       <div className="tw">
